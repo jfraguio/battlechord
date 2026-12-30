@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" data-skin="old-school">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Juego arcade para aprender a tocar y enlazar acordes de teclado.">
+  <meta name="theme-color" content="#120D0D">
+  <title>BattleChord</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/skins.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+  <div class="scene" id="scene" aria-hidden="true"></div>
+
+  <main id="app">
+    <section class="screen menu" id="screen-home" aria-labelledby="home-title">
+      <div class="menu-body">
+        <h1 class="logo" id="home-title">Battle<span>Chord</span></h1>
+        <p class="tagline">Aprende acordes de teclado contra el reloj.</p>
+        <button type="button" class="btn primary big" id="btn-continue">Jugar</button>
+        <div class="panel block">
+          <h2 class="section-title">Fases</h2>
+          <ol class="levels" id="level-list"></ol>
+        </div>
+        <div class="panel block input-box">
+          <p data-input-status role="status"></p>
+          <button type="button" class="btn" data-action="midi-connect">Conectar MIDI</button>
+        </div>
+        <button type="button" class="btn" data-action="settings">Ajustes y skins</button>
+      </div>
+    </section>
+
+    <section class="screen menu" id="screen-prep" aria-labelledby="prep-title" hidden>
+      <div class="menu-body">
+        <p class="kicker" id="prep-kicker"></p>
+        <h2 class="title" id="prep-title"></h2>
+        <div class="panel block">
+          <p id="prep-goal"></p>
+          <ul class="chord-list" id="prep-chords"></ul>
+          <p class="tip" id="prep-tip"></p>
+        </div>
+        <div class="panel block input-box">
+          <p data-input-status role="status"></p>
+          <button type="button" class="btn" data-action="midi-connect">Conectar MIDI</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary big" id="btn-start">Empezar</button>
+          <button type="button" class="btn" data-action="home">Volver</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen game" id="screen-game" aria-label="Partida" hidden>
+      <div class="stage" id="stage" tabindex="-1">
+        <svg class="fx-layer" id="fx-layer" aria-hidden="true"></svg>
+
+        <header class="hud">
+          <div class="panel hud-level">
+            <span class="label">Fase</span>
+            <span class="hud-number" id="hud-level">1</span>
+          </div>
+          <div class="panel hud-time" id="hud-time">
+            <p class="time">
+              <span class="critical-mark" aria-hidden="true">!</span>
+              <span id="time-value">20</span><span class="unit">s</span>
+            </p>
+            <div class="reserve" id="reserve" role="meter" aria-label="Segundos restantes" aria-valuemin="0" aria-valuemax="30" aria-valuenow="20">
+              <div class="reserve-fill" id="reserve-fill"></div>
+              <div class="reserve-gain" id="reserve-gain"></div>
+            </div>
+          </div>
+          <button type="button" class="panel hud-pause" id="btn-pause" aria-label="Pausa"><span aria-hidden="true"></span></button>
+        </header>
+
+        <div class="objective">
+          <div class="targets" id="targets" aria-live="polite"></div>
+        </div>
+
+        <div class="piano-wrap" id="game-piano"></div>
+
+        <footer class="bottom">
+          <div class="progress">
+            <span class="label">Avance <span class="unit-text" id="progress-text"></span></span>
+            <div class="progress-bar" id="progress" role="progressbar" aria-label="Progreso de la fase" aria-valuemin="0" aria-valuemax="90">
+              <div id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="feedback" id="feedback" role="status"></div>
+          <div class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </footer>
+      </div>
+    </section>
+
+    <section class="screen overlay" id="screen-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="panel dialog">
+        <h2 class="title" id="pause-title">Pausa</h2>
+        <p id="pause-reason"></p>
+        <button type="button" class="btn primary" data-action="resume">Continuar</button>
+        <button type="button" class="btn" data-action="restart">Reiniciar fase</button>
+        <button type="button" class="btn" data-action="settings">Ajustes y skins</button>
+        <button type="button" class="btn" data-action="home">Salir</button>
+      </div>
+    </section>
+
+    <section class="screen overlay" id="screen-results" role="dialog" aria-modal="true" aria-labelledby="results-title" hidden>
+      <div class="panel dialog">
+        <h2 class="title" id="results-title"></h2>
+        <p id="results-summary"></p>
+        <dl class="stats" id="results-stats"></dl>
+        <button type="button" class="btn primary" id="btn-results-main"></button>
+        <div class="dialog-row">
+          <button type="button" class="btn" id="btn-results-replay">Repetir fase</button>
+          <button type="button" class="btn" data-action="home">Inicio</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen menu" id="screen-settings" aria-labelledby="settings-title" hidden>
+      <div class="menu-body wide">
+        <header class="menu-header">
+          <h2 class="title" id="settings-title">Ajustes</h2>
+          <button type="button" class="btn primary" data-action="close-settings">Volver</button>
+        </header>
+
+        <fieldset class="panel block">
+          <legend>Entrada</legend>
+          <div class="input-box">
+            <p data-input-status role="status"></p>
+            <button type="button" class="btn" data-action="midi-connect">Conectar MIDI</button>
+          </div>
+          <label class="field">Dispositivo MIDI
+            <select id="midi-device"></select>
+          </label>
+          <details>
+            <summary>Tocar con el teclado del ordenador</summary>
+            <p>Octava grave (desde do4): blancas <kbd>Z X C V B N M</kbd>, negras <kbd>S D G H J</kbd>.</p>
+            <p>Octava aguda (desde do5): blancas <kbd>Q W E R T Y U</kbd>, negras <kbd>2 3 5 6 7</kbd>.</p>
+            <p>Cuentan las posiciones físicas de las teclas. <kbd>Esc</kbd> pausa la partida.</p>
+          </details>
+        </fieldset>
+
+        <fieldset class="panel block">
+          <legend>Sonido</legend>
+          <div id="mixer"></div>
+          <div class="mix-row">
+            <label for="tempo">Tempo</label>
+            <input type="range" id="tempo" min="50" max="140" step="1">
+            <output id="tempo-output" for="tempo"></output>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel block">
+          <legend>Intensidad de movimiento</legend>
+          <div class="choices">
+            <label><input type="radio" name="motion" value="auto"> Según el sistema</label>
+            <label><input type="radio" name="motion" value="full"> Completa</label>
+            <label><input type="radio" name="motion" value="reduced"> Reducida</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel block">
+          <legend>Skin</legend>
+          <div class="skin-grid" id="skin-grid"></div>
+        </fieldset>
+      </div>
+    </section>
+  </main>
+
+  <noscript>BattleChord necesita JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

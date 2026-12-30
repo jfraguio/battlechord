@@ -1,0 +1,213 @@
+/*
+  Tokens per skin. Everything that the skin thumbnails must reproduce is a variable,
+  because thumbnails nest one [data-skin] inside another.
+*/
+[data-skin] {
+  --panel-shadow: none;
+  --panel-clip: none;
+  --radius: 0px;
+  --border-width: 2px;
+  --key-fill: 1;
+  --key-glow: 0;
+  --key-block: 0;
+  --key-outline: 3;
+  --key-radius: 2px;
+  --key-dot-on: var(--bg);
+  --key-dot-off: var(--key-target);
+  --key-name: #141414;
+  --display-weight: 700;
+  --display-style: normal;
+  --chord-weight: var(--display-weight);
+  --ui-weight: 500;
+  --logo-font: var(--font-display);
+  --chord-font: var(--font-display);
+}
+
+[data-skin='old-school'] {
+  --bg: #120d0d;
+  --surface: #221c1c;
+  --surface-alpha: rgb(34 28 28 / 0.94);
+  --metal: #544643;
+  --text: #f2e3d8;
+  --muted: #c4b0a5;
+  --accent: #ff463b;
+  --accent-2: #f2e3d8;
+  --on-accent: #120d0d;
+  --alert: #ffb03b;
+  --border: #544643;
+  --panel-shadow: 0 calc(var(--u) * 3) 0 #000;
+  --panel-clip: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  --font-display: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  --font-ui: 'Archivo', system-ui, sans-serif;
+  --font-num: 'Archivo', system-ui, sans-serif;
+  --symbol-color: #ff463b;
+  --symbol-shadow: 1px 1px 0 #8f201a, 2px 2px 0 #8f201a, calc(var(--u) * 4) calc(var(--u) * 4) 0 #000;
+  --key-white: #e9dbcb;
+  --key-black: #1b1515;
+  --key-edge: #000;
+  --key-target: #e3261c;
+  --key-pressed: #ff463b;
+  --key-dot-on: #120d0d;
+  --key-dot-off: #120d0d;
+  --key-fill: 0.85;
+  --key-glow: 1;
+  --key-radius: 0px;
+}
+
+[data-skin='industrial-techno'] {
+  --bg: #101215;
+  --surface: #23272a;
+  --surface-alpha: rgb(35 39 42 / 0.95);
+  --metal: #61656a;
+  --text: #f3eee3;
+  --muted: #bdb8ad;
+  --accent: #ffb52d;
+  --accent-2: #ff6940;
+  --on-accent: #101215;
+  --alert: #ff6940;
+  --border: #61656a;
+  --border-width: 1px;
+  --radius: 3px;
+  --panel-shadow: inset 0 0 0 3px #101215, inset 0 0 0 4px #3d4247, 0 calc(var(--u) * 3) calc(var(--u) * 8) rgb(0 0 0 / 0.5);
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-ui: 'Barlow', system-ui, sans-serif;
+  --font-num: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-weight: 600;
+  --chord-weight: 700;
+  --symbol-color: #ffc452;
+  --symbol-shadow: 0 0 calc(var(--u) * 3) #ffe2a6, 0 0 calc(var(--u) * 16) rgb(255 181 45 / 0.55);
+  --key-white: #ebe8df;
+  --key-black: #1a1c1f;
+  --key-edge: #0a0b0c;
+  --key-target: #a96a00;
+  --key-pressed: #ffb52d;
+  --key-dot-on: #101215;
+  --key-radius: 2px;
+}
+
+[data-skin='synthwave-arcade'] {
+  --bg: #160d28;
+  --surface: #21143a;
+  --surface-alpha: rgb(33 20 58 / 0.94);
+  --metal: #5b4a7d;
+  --text: #fff1fc;
+  --muted: #cdb9dd;
+  --accent: #ff4bc8;
+  --accent-2: #5df4ff;
+  --on-accent: #160d28;
+  --alert: #ff9d63;
+  --border: #5df4ff;
+  --border-width: 1px;
+  --radius: 4px;
+  --panel-shadow: 0 0 calc(var(--u) * 10) rgb(93 244 255 / 0.28);
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-ui: 'Barlow', system-ui, sans-serif;
+  --font-num: 'Barlow', system-ui, sans-serif;
+  --logo-font: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --chord-font: 'Barlow', system-ui, sans-serif;
+  --display-weight: 900;
+  --display-style: italic;
+  --chord-weight: 800;
+  --symbol-color: #fff6ea;
+  --symbol-shadow: 2px 2px 0 #ff4bc8;
+  --key-white: #e7dcff;
+  --key-black: #170d2c;
+  --key-edge: #0b0616;
+  --key-target: #e0209f;
+  --key-pressed: #ff4bc8;
+  --key-dot-on: #5df4ff;
+}
+
+[data-skin='espacial'] {
+  --bg: #070e24;
+  --surface: #101d3a;
+  --surface-alpha: rgb(16 29 58 / 0.86);
+  --metal: #2c4272;
+  --text: #eaf6ff;
+  --muted: #a9bddc;
+  --accent: #52d9ff;
+  --accent-2: #9c6eff;
+  --on-accent: #070e24;
+  --alert: #ff9db4;
+  --border: #3f8fc4;
+  --border-width: 1px;
+  --radius: 4px;
+  --panel-shadow: inset 0 1px 0 rgb(234 246 255 / 0.45), 0 0 calc(var(--u) * 12) rgb(101 91 255 / 0.25);
+  --panel-clip: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-ui: 'Space Grotesk', system-ui, sans-serif;
+  --font-num: 'Space Grotesk', system-ui, sans-serif;
+  --symbol-color: #f4fbff;
+  --symbol-shadow: 0 0 calc(var(--u) * 2) #52d9ff, 0 0 calc(var(--u) * 9) rgb(101 91 255 / 0.85);
+  --key-white: #e8eef2;
+  --key-black: #111c3c;
+  --key-edge: #050a1a;
+  --key-target: #0f8fb8;
+  --key-pressed: #25b9e6;
+  --key-dot-on: #ffffff;
+  --key-radius: 3px;
+}
+
+[data-skin='cyberpunk'] {
+  --bg: #0b1010;
+  --surface: #132019;
+  --surface-alpha: rgb(19 32 25 / 0.95);
+  --metal: #2c7d4a;
+  --text: #edf6e5;
+  --muted: #a9c3a7;
+  --accent: #a7ff36;
+  --accent-2: #5eeddf;
+  --on-accent: #0b1010;
+  --alert: #ffd23f;
+  --border: #2c7d4a;
+  --panel-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-ui: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-num: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-weight: 800;
+  --symbol-color: #a7ff36;
+  --symbol-shadow: none;
+  --key-white: #cfdacf;
+  --key-black: #1d2220;
+  --key-edge: #050807;
+  --key-target: #1f7a39;
+  --key-pressed: #7fd916;
+  --key-dot-on: #f6ffe9;
+  --key-radius: 0px;
+}
+
+[data-skin='brutalista'] {
+  --bg: #eeece6;
+  --surface: #fbf9f4;
+  --surface-alpha: #fbf9f4;
+  --metal: #807b74;
+  --text: #141414;
+  --muted: #4d4a46;
+  --accent: #d71e20;
+  --accent-2: #141414;
+  --on-accent: #ffffff;
+  --alert: #d71e20;
+  --border: #141414;
+  --border-width: 3px;
+  --panel-shadow: calc(var(--u) * 4) calc(var(--u) * 4) 0 #141414;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-ui: 'Barlow Condensed', 'Archivo Narrow', sans-serif;
+  --font-num: 'Archivo Black', system-ui, sans-serif;
+  --logo-font: 'Archivo Black', system-ui, sans-serif;
+  --chord-font: 'Archivo Black', system-ui, sans-serif;
+  --chord-weight: 400;
+  --ui-weight: 700;
+  --symbol-color: #d71e20;
+  --symbol-shadow: none;
+  --key-white: #fbf6e9;
+  --key-black: #141414;
+  --key-edge: #141414;
+  --key-target: #d71e20;
+  --key-pressed: #d71e20;
+  --key-dot-on: #ffffff;
+  --key-dot-off: #ffffff;
+  --key-name: #ffffff;
+  --key-fill: 0;
+  --key-block: 1;
+  --key-radius: 0px;
+}

@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { getLevel } from '../js/core/levels.js';
+import { createSession } from '../js/core/session.js';
+
+// A sequencer that cycles through fixed steps.
+const fixed = (...steps) => {
+  let i = 0;
+  return { next: () => steps[i++ % steps.length] };
+};
+
+const level = { chords: ['C', 'F'] };
+
+test('time runs out and the phase is lost', () => {
+  const session = createSession(level, fixed(['C'], ['F']));
+  assert.equal(session.reserve, 20);
+  assert.deepEqual(session.advance(14), []);
+  assert.deepEqual(session.advance(1), ['critical']);
+  assert.deepEqual(session.advance(30), ['lost']);
+  assert.equal(session.elapsed, 20);
+  assert.equal(session.hit(), null);
+});
+
+test('surviving for the whole duration wins', () => {
+  const session = createSession(level, fixed(['C'], ['F']));
+  let outcome = [];
+  while (!session.outcome) {
+    session.hit();
+    outcome = session.advance(2);
+  }
+  assert.deepEqual(outcome, ['won']);
+  assert.equal(session.elapsed, 90);
+});
+
+test('the reward per chord drops after 5 and 15 hits', () => {
+  const session = createSession(level, fixed(['C']));
+  const rewards = [];
+  for (let i = 0; i < 17; i++) {
+    session.advance(3);
+    rewards.push(session.hit().rewards.chord);
+  }
+  assert.deepEqual(rewards, [...Array(5).fill(3), ...Array(10).fill(2), 1, 1]);
+});
+
+test('bonuses never exceed the maximum reserve and report the real gain', () => {
+  const session = createSession(level, fixed(['C'], ['F']));
+  session.hit();
+  session.hit();
+  session.hit();
+  assert.equal(session.reserve, 29);
+  const result = session.hit({ onPulse: true });
+  assert.equal(session.reserve, 30);
+  assert.equal(result.gained, 1);
+  assert.equal(result.rewards.pulse, 1);
+});
+
+test('a progression is played in order and gives one combo, even with the pulse bonus', () => {
+  const session = createSession(level, fixed(['C', 'F', 'G'], ['Am', 'F', 'C']));
+  session.advance(14);
+  assert.equal(session.chord.id, 'C');
+  assert.equal(session.hit().comboCompleted, false);
+  assert.equal(session.chord.id, 'F');
+  session.hit();
+  const before = session.reserve;
+  const result = session.hit({ onPulse: true });
+  assert.equal(result.comboCompleted, true);
+  assert.deepEqual(result.rewards, { chord: 3, pulse: 1, combo: 1 });
+  assert.equal(session.reserve, Math.min(30, before + 5));
+  assert.equal(session.chord.id, 'Am');
+  assert.equal(session.stats.combos, 1);
+});
+
+test('a chord appearing for the first time guarantees 10 seconds', () => {
+  const session = createSession({ chords: ['C', 'Am'], newChords: ['Am'], initialReserve: 8 }, fixed(['C'], ['Am']));
+  assert.equal(session.reserve, 8);
+  session.advance(7);
+  session.hit();
+  assert.equal(session.chord.id, 'Am');
+  assert.equal(session.reserve, 10);
+});
+
+test('the critical warning re-arms only above 6 seconds', () => {
+  const session = createSession({ ...level, initialReserve: 6 }, fixed(['C']));
+  assert.deepEqual(session.advance(1), ['critical']);
+  assert.deepEqual(session.advance(1), []);
+  session.hit();
+  assert.equal(session.reserve, 7);
+  assert.deepEqual(session.advance(2), ['critical']);
+});
+
+test('phase 1 starts with a generous reserve', () => {
+  assert.equal(createSession(getLevel(1), fixed(['C'])).reserve, 30);
+});
