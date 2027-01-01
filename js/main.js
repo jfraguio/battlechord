@@ -219,6 +219,13 @@ function hackHit() {
   completeHit(performance.now());
 }
 
+// Hack: Shift + Space on the home menu unlocks every level.
+function hackUnlockAll() {
+  storage.unlockAll(save);
+  persist();
+  renderHome(save, openPrep);
+}
+
 function pause(reason = '') {
   if (!run || !['countin', 'playing'].includes(run.phase)) return;
   if (run.phase === 'playing') advance(performance.now());
@@ -373,6 +380,9 @@ window.addEventListener('keydown', (event) => {
     if (screen === 'game' && run?.phase === 'playing') {
       event.preventDefault();
       if (!event.repeat) hackHit();
+    } else if (screen === 'home') {
+      event.preventDefault();
+      if (!event.repeat) hackUnlockAll();
     }
     return;
   }
