@@ -59,6 +59,12 @@ export function completeLevel(data, id) {
   data.unlocked = Math.max(data.unlocked, Math.min(LEVEL_COUNT, id + 1));
 }
 
+export function resetProgress(data) {
+  data.unlocked = 1;
+  data.completed = [];
+  return data;
+}
+
 // Storage can be unavailable (private mode, blocked cookies); the game still works without it.
 export function load(getStorage = () => globalThis.localStorage) {
   try {

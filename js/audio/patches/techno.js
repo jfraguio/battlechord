@@ -2,7 +2,7 @@ import { burst, filter, fmTone, gain, osc, sustained, tone } from '../dsp.js';
 
 // Bright detuned saws with a resonant filter stab: a high, energetic techno synth.
 export default {
-  trim: 0.55,
+  trim: 0.72,
   sfxTrim: 1,
 
   chain(ctx, out) {

@@ -185,8 +185,11 @@ function evaluate() {
   if (run.phase !== 'playing') return;
   const match = detector.check();
   if (!match) return;
+  completeHit(match.completedAt);
+}
 
-  const distance = metronome.distanceToBeat(engine.audibleTime(match.completedAt));
+function completeHit(completedAt) {
+  const distance = metronome.distanceToBeat(engine.audibleTime(completedAt));
   const onPulse = distance <= PULSE.window;
   const { session } = run;
   const result = session.hit({ onPulse });
@@ -205,6 +208,14 @@ function evaluate() {
   if (result.comboCompleted) engine.combo(result.chord.root, onPulse);
   else engine.hit(result.chord.root, onPulse);
   handle(result.events);
+}
+
+// Hack: Shift + Space counts the chord on screen as correctly played.
+function hackHit() {
+  if (run?.phase !== 'playing') return;
+  advance(performance.now());
+  if (run.phase !== 'playing') return;
+  completeHit(performance.now());
 }
 
 function pause(reason = '') {
@@ -312,6 +323,11 @@ setupSettings({
   async onPreview(id, kind) {
     if (await engine.unlock()) engine.preview(id, kind);
   },
+  onResetProgress() {
+    storage.resetProgress(save);
+    persist();
+    renderHome(save, openPrep);
+  },
 });
 
 /* Events */
@@ -352,6 +368,13 @@ byId('midi-device').addEventListener('change', (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
+  if (event.code === 'Space' && event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (screen === 'game' && run?.phase === 'playing') {
+      event.preventDefault();
+      if (!event.repeat) hackHit();
+    }
+    return;
+  }
   if (event.code !== 'Escape' || event.repeat) return;
   if (screen === 'game') pause();
   else if (screen === 'pause') resume();

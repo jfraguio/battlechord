@@ -32,7 +32,7 @@ function roomImpulse(ctx) {
 }
 
 export default {
-  trim: 0.75,
+  trim: 0.88,
   sfxTrim: 0.9,
 
   chain(ctx, out) {
