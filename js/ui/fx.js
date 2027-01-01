@@ -39,7 +39,7 @@ export function createFx({ layer, stage, card, beats }) {
     `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
 
   const skins = {
-    'old-school': {
+    dirty: {
       hit({ box, u }) {
         add('polygon', {
           points: jagged({ ...box, w: box.w * 1.25, h: box.h * 0.45 }, 4 * u),
@@ -67,7 +67,7 @@ export function createFx({ layer, stage, card, beats }) {
       },
     },
 
-    'industrial-techno': {
+    techno: {
       hit({ box, u }) {
         const radius = Math.max(box.w, box.h) / 2 + 8 * u;
         const segment = (2 * Math.PI * radius) / 4;
@@ -133,75 +133,23 @@ export function createFx({ layer, stage, card, beats }) {
       },
     },
 
-    espacial: {
-      ring(box, radius, attributes, timing) {
-        add('circle', { cx: box.cx, cy: box.cy, r: radius, ...attributes }, 'fx-expand', timing);
-      },
+    classic: {
       hit({ box, u }) {
-        skins.espacial.ring(box, box.w * 0.52, stroke('#52d9ff', 3 * u), { grow: 1.5 });
-        for (let i = 0; i < 9; i++) {
-          add('circle', { cx: box.cx + box.w * 0.5, cy: box.cy, r: Math.max(1, (4.5 - i * 0.4) * u), fill: '#52d9ff' },
-            'fx-fly', { dx: `${(70 - i * 5) * u}px`, dy: `${(-34 + i * 2) * u}px`, delay: `${i * 8}ms`, dur: '190ms' });
+        add('rect', { ...rect(box, 7 * u), ...stroke('#111111', 2 * u) }, 'fx-expand', { grow: 1.16 });
+        for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+          add('circle', {
+            cx: box.cx + dx * (box.w / 2 + 8 * u), cy: box.cy + dy * (box.h / 2 + 7 * u), r: 2.2 * u, fill: '#111111',
+          }, 'fx-fly', { dx: `${dx * 18 * u}px`, dy: `${dy * 14 * u}px`, dur: '320ms' });
         }
       },
       pulse({ beat, u }) {
-        add('path', { d: star(beat.x - 2 * u, beat.y, 16 * u), fill: '#ffffff' }, 'fx-expand', { grow: 1.3 });
-      },
-      combo({ box, u }) {
-        skins.espacial.ring(box, box.w * 0.45, stroke('#ffffff', 4 * u), { dur: '300ms', grow: 1.9 });
-        skins.espacial.ring(box, box.w * 0.52, stroke('#9c6eff', 9 * u), { dur: `${COMBO}ms`, grow: 1.6 });
-      },
-    },
-
-    cyberpunk: {
-      hit({ box, width, u }) {
-        [[0.04, -14], [0.46, 18], [0.86, -9]].forEach(([level, shift], i) => {
-          add('rect', { x: box.x - 16 * u, y: box.y + box.h * level, width: box.w + 32 * u, height: (i === 1 ? 7 : 4) * u, fill: i === 1 ? '#5eeddf' : '#a7ff36' },
-            'fx-fly', { dx: `${shift * u}px`, dur: '90ms' });
-        });
-        for (const [x, direction] of [[box.x - 34 * u, -1], [box.x + box.w + 14 * u, 1]]) {
-          add('path', { d: `M${x} ${box.cy}h${20 * u}`, ...stroke('#a7ff36', 4 * u) },
-            'fx-fly', { dx: `${direction * Math.min(110 * u, width * 0.2)}px` });
-        }
-      },
-      pulse({ beat, u }) {
-        add('rect', { ...rect(beat, 4 * u), pathLength: 100, 'stroke-dasharray': '100', ...stroke('#5eeddf', 3 * u) },
-          'fx-draw', { dur: '260ms' });
-      },
-      combo({ box, u }) {
-        for (let i = 0; i < 14; i++) {
-          const left = i < 7;
-          add('rect', {
-            x: left ? box.x - (18 + (i % 3) * 9) * u : box.x + box.w + (6 + (i % 3) * 9) * u,
-            y: box.y + ((i % 7) * box.h) / 7,
-            width: 12 * u, height: box.h / 9, fill: i % 3 ? '#a7ff36' : '#5eeddf',
-          }, 'fx-fade', { delay: `${(i % 7) * 35}ms`, dur: '200ms' });
-        }
-        add('rect', { ...rect(box, 7 * u), ...stroke('#a7ff36', 2 * u) }, 'fx-fade', { dur: `${COMBO}ms` });
-      },
-    },
-
-    brutalista: {
-      hit({ box, u }) {
-        [
-          [-1, -12, '#d71e20'],
-          [1, 6, '#141414'],
-          [1, -30, '#d71e20'],
-        ].forEach(([side, lift, fill], i) => {
-          const x = box.cx + side * (box.w / 2);
-          const y = box.cy + lift * u;
-          add('polygon', { points: `${x},${y} ${x + side * 34 * u},${y - 8 * u} ${x + side * 46 * u},${y + 10 * u} ${x + side * 8 * u},${y + 17 * u}`, fill },
-            'fx-fly', { dx: `${side * (70 + i * 16) * u}px`, dy: `${lift * u}px` });
-        });
-      },
-      pulse({ beat, u }) {
-        add('circle', { cx: beat.cx, cy: beat.cy, r: beat.w / 2 + 3 * u, ...stroke('#d71e20', 5 * u) }, 'fx-stamp', { dur: '280ms' });
+        add('path', { d: `M${beat.x} ${beat.y + 5 * u}H${beat.x + beat.w}`, ...stroke('#111111', 2 * u) },
+          'fx-fade', { dur: '260ms' });
       },
       combo({ box, width, u }) {
-        add('polygon', { points: `0,${box.y} ${width * 0.34},${box.y} ${width * 0.28},${box.y + 16 * u} 0,${box.y + 16 * u}`, fill: '#d71e20' },
-          'fx-sweep', { dur: '330ms', from: `${-width * 0.3}px`, dx: `${width * 0.3}px` });
-        add('polygon', { points: `${width},${box.y + box.h} ${width * 0.66},${box.y + box.h} ${width * 0.72},${box.y + box.h - 16 * u} ${width},${box.y + box.h - 16 * u}`, fill: '#141414' },
-          'fx-sweep', { dur: `${COMBO}ms`, from: `${width * 0.3}px`, dx: `${-width * 0.3}px` });
+        add('rect', { ...rect(box, 13 * u), ...stroke('#111111', 1.5 * u) }, 'fx-expand', { dur: `${COMBO}ms`, grow: 1.2 });
+        add('line', { x1: 0, y1: box.cy, x2: width, y2: box.cy, ...stroke('#111111', 1.5 * u) },
+          'fx-fade', { dur: `${COMBO}ms` });
       },
     },
   };
@@ -240,7 +188,7 @@ export function createFx({ layer, stage, card, beats }) {
         return;
       }
 
-      const effect = skins[skinId] ?? skins['old-school'];
+      const effect = skins[skinId] ?? skins.dirty;
       if (combo) {
         effect.combo(geometry);
         if (onPulse) add('path', { d: star(beat.cx, beat.y - 4 * u, 9 * u), fill: 'var(--accent-2)' }, 'fx-expand', { dur: `${COMBO}ms` });

@@ -1,4 +1,4 @@
-// Small Web Audio building blocks shared by the six patches.
+// Small Web Audio building blocks shared by all patches.
 
 function noiseBuffer(ctx, seconds, hold = 1, steps = 0) {
   const length = Math.floor(ctx.sampleRate * seconds);

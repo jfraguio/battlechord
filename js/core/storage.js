@@ -4,12 +4,20 @@ const KEY = 'battlechord.save.v1';
 export const BUSES = ['master', 'instrument', 'metronome', 'sfx'];
 const MOTION = ['auto', 'full', 'reduced'];
 const LEVEL_COUNT = 10;
+// Renamed or removed skins keep their old saved ids working.
+const SKIN_MIGRATIONS = {
+  'old-school': 'dirty',
+  'industrial-techno': 'techno',
+  espacial: 'dirty',
+  cyberpunk: 'dirty',
+  brutalista: 'dirty',
+};
 
 export function defaults() {
   return {
     unlocked: 1,
     completed: [],
-    skin: 'old-school',
+    skin: 'dirty',
     volumes: { master: 0.8, instrument: 0.8, metronome: 0.6, sfx: 0.8 },
     muted: { master: false, instrument: false, metronome: false, sfx: false },
     tempo: TEMPO.default,
@@ -31,7 +39,7 @@ export function sanitize(raw) {
       (id) => Number.isInteger(id) && id >= 1 && id <= LEVEL_COUNT,
     );
   }
-  if (typeof raw.skin === 'string') data.skin = raw.skin;
+  if (typeof raw.skin === 'string') data.skin = SKIN_MIGRATIONS[raw.skin] ?? raw.skin;
   for (const bus of BUSES) {
     data.volumes[bus] = clamp(raw.volumes?.[bus], 0, 1, data.volumes[bus]);
     data.muted[bus] = Boolean(raw.muted?.[bus]);

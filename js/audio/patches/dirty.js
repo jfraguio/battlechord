@@ -1,22 +1,34 @@
 import { burst, filter, gain, osc, shaper, sustained, tone } from '../dsp.js';
 
-// Saw + square through a sweeping low-pass: scratchy 90s action synth.
+// Overdriven electric guitar: detuned saws and pulse into a hard clipper and a cabinet-style filter.
 export default {
-  trim: 0.9,
-  sfxTrim: 1.1,
+  trim: 0.75,
+  sfxTrim: 1.15,
 
-  chain: (ctx, out) => filter(ctx, 'highpass', 70, 0.7, out),
+  chain: (ctx, out) => filter(ctx, 'highpass', 75, 0.7, out),
 
   voice(ctx, input, { freq, peak }, res) {
-    const envelope = { attack: 0.004, decay: 0.09, sustain: 0.55, release: 0.1 };
-    return sustained(ctx, input, peak, envelope, (amp, t) => {
-      const drive = shaper(ctx, res.warm, amp);
-      const lowpass = filter(ctx, 'lowpass', 3800, 1.5, drive);
-      lowpass.frequency.setValueAtTime(3800, t);
-      lowpass.frequency.setTargetAtTime(2000, t, 0.03);
+    const envelope = { attack: 0.002, decay: 0.12, sustain: 0.5, release: 0.09 };
+    const highpass = filter(ctx, 'highpass', 110, 0.7, input);
+    const post = gain(ctx, 0.2, highpass);
+    const cabinet = filter(ctx, 'lowpass', 3200, 1.2, post);
+    const clip = shaper(ctx, res.hard, cabinet);
+    const preamp = gain(ctx, 8, clip);
+
+    return sustained(ctx, preamp, peak, envelope, (amp, t) => {
+      cabinet.frequency.setValueAtTime(3600, t);
+      cabinet.frequency.setTargetAtTime(2300, t, 0.06);
+
+      // Pick transient, distorted along with the strings.
+      burst(ctx, amp, res.white, {
+        t, duration: 0.016, level: 0.65, type: 'bandpass', freq: Math.min(freq * 7, 5200), q: 1.4,
+      });
+
       return [
-        osc(ctx, 'sawtooth', freq, gain(ctx, 0.55, lowpass)),
-        osc(ctx, 'square', freq, gain(ctx, 0.25, lowpass)),
+        osc(ctx, 'sawtooth', freq, gain(ctx, 0.5, amp), -7),
+        osc(ctx, 'sawtooth', freq, gain(ctx, 0.5, amp), 7),
+        osc(ctx, res.pulse30, freq, gain(ctx, 0.22, amp)),
+        osc(ctx, 'square', freq / 2, gain(ctx, 0.12, amp)),
       ];
     });
   },
@@ -29,9 +41,9 @@ export default {
 
   hit(ctx, out, t, { freq, onPulse }, res) {
     burst(ctx, out, res.grain, { t, duration: 0.07, level: 0.45, type: 'lowpass', freq: 3200 });
-    tone(ctx, out, { t, duration: 0.13, freq, type: 'square', level: 0.14, lowpass: 2400 });
+    tone(ctx, out, { t, duration: 0.13, freq, type: 'sawtooth', level: 0.14, lowpass: 2400 });
     tone(ctx, out, { t, duration: 0.09, freq: freq * 2.76, type: 'square', level: 0.05 });
-    tone(ctx, out, { t: t + 0.012, duration: 0.05, freq: freq * 4, to: freq * 8, type: 'square', level: 0.06 });
+    tone(ctx, out, { t: t + 0.012, duration: 0.05, freq: freq * 4, to: freq * 8, type: 'sawtooth', level: 0.06 });
     if (onPulse) burst(ctx, out, res.white, { t: t + 0.02, duration: 0.04, level: 0.4, type: 'highpass', freq: 5000 });
   },
 

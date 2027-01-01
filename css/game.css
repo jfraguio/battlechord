@@ -562,12 +562,12 @@
 
 /* Skin details that only apply to the live game */
 
-[data-skin='old-school'] .hud .panel {
+[data-skin='dirty'] .hud .panel {
   border-color: #7c6862 #4a3d3a #332a28 #6a5955;
 }
 
-[data-skin='old-school'] .hud-level::before,
-[data-skin='old-school'] .hud-pause::before {
+[data-skin='dirty'] .hud-level::before,
+[data-skin='dirty'] .hud-pause::before {
   content: '';
   position: absolute;
   top: 4px;
@@ -578,23 +578,23 @@
   box-shadow: 1px 1px 0 #000;
 }
 
-html[data-skin='old-school'] .hud-level,
-html[data-skin='old-school'] .hud-pause {
+html[data-skin='dirty'] .hud-level,
+html[data-skin='dirty'] .hud-pause {
   position: relative;
 }
 
-html[data-skin='old-school'] .reserve {
+html[data-skin='dirty'] .reserve {
   background: #070404;
   box-shadow: inset 0 3px 0 #000;
 }
 
-html[data-skin='old-school'] .reserve-fill {
+html[data-skin='dirty'] .reserve-fill {
   background: repeating-linear-gradient(90deg, var(--accent) 0 calc(var(--u) * 9), transparent calc(var(--u) * 9) calc(var(--u) * 12));
   border-radius: 3px;
 }
 
 /* Stepped border: a red staircase shape with the same staircase inset on top. */
-html[data-skin='old-school'] .card.current {
+html[data-skin='dirty'] .card.current {
   --steps: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
   isolation: isolate;
   border-color: transparent;
@@ -602,7 +602,7 @@ html[data-skin='old-school'] .card.current {
   clip-path: var(--steps);
 }
 
-html[data-skin='old-school'] .card.current::before {
+html[data-skin='dirty'] .card.current::before {
   content: '';
   position: absolute;
   inset: 1px;
@@ -611,27 +611,27 @@ html[data-skin='old-school'] .card.current::before {
   clip-path: var(--steps);
 }
 
-html[data-skin='old-school'] .card.next {
+html[data-skin='dirty'] .card.next {
   border-style: solid;
 }
 
-html[data-skin='industrial-techno'] .hud-level,
-html[data-skin='industrial-techno'] .hud-pause,
-html[data-skin='industrial-techno'] .card.current {
+html[data-skin='techno'] .hud-level,
+html[data-skin='techno'] .hud-pause,
+html[data-skin='techno'] .card.current {
   background-image:
     radial-gradient(circle at 8px 8px, #9aa0a6 0 2px, #2b2f33 2.5px 3.5px, transparent 4px),
     radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #9aa0a6 0 2px, #2b2f33 2.5px 3.5px, transparent 4px);
 }
 
-html[data-skin='industrial-techno'] .reserve-fill {
+html[data-skin='techno'] .reserve-fill {
   background: repeating-linear-gradient(90deg, var(--accent) 0 calc(var(--u) * 7), transparent calc(var(--u) * 7) calc(var(--u) * 9));
 }
 
-html[data-skin='industrial-techno'] .hud-time.critical .reserve-fill {
+html[data-skin='techno'] .hud-time.critical .reserve-fill {
   background: repeating-linear-gradient(90deg, var(--alert) 0 calc(var(--u) * 7), transparent calc(var(--u) * 7) calc(var(--u) * 9));
 }
 
-html[data-skin='industrial-techno'] .progress-bar {
+html[data-skin='techno'] .progress-bar {
   border-radius: 4px;
   box-shadow: inset 0 1px 2px #000;
 }
@@ -653,66 +653,28 @@ html[data-skin='synthwave-arcade'] .hud-time.critical .reserve-fill {
   background: var(--alert);
 }
 
-html[data-skin='espacial'] .beats i:nth-child(1),
-html[data-skin='espacial'] .beats i:nth-child(4) {
-  translate: 0 calc(var(--u) * 3);
+html[data-skin='classic'] .reserve-fill {
+  background: #111111;
 }
 
-html[data-skin='espacial'] .beats i:nth-child(2),
-html[data-skin='espacial'] .beats i:nth-child(3) {
-  translate: 0 calc(var(--u) * -2);
+html[data-skin='classic'] .hud-time.critical .reserve-fill {
+  background: repeating-linear-gradient(90deg, var(--alert) 0 calc(var(--u) * 8), transparent calc(var(--u) * 8) calc(var(--u) * 12));
 }
 
-html[data-skin='cyberpunk'] .card::after {
-  content: '';
-  position: absolute;
-  top: 5px;
-  left: 6px;
-  width: 14px;
-  height: 4px;
-  background: var(--metal);
-  box-shadow: 18px 0 0 -1px var(--accent);
+html[data-skin='classic'] .progress-bar {
+  background: #ffffff;
+  border-color: #111111;
 }
 
-html[data-skin='cyberpunk'] .card.current {
-  background: #050807;
+html[data-skin='classic'] .card.current {
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 10) rgb(17 17 17 / 0.16);
 }
 
-html[data-skin='cyberpunk'] .card.next .symbol {
-  color: #e9f0d8;
+html[data-skin='classic'] .beats i {
+  border-color: #111111;
+  background: #ffffff;
 }
 
-html[data-skin='cyberpunk'] .reserve-fill {
-  background: repeating-linear-gradient(90deg, var(--accent) 0 calc(var(--u) * 12), transparent calc(var(--u) * 12) calc(var(--u) * 15));
-}
-
-html[data-skin='cyberpunk'] .hud-time.critical .reserve-fill {
-  background: repeating-linear-gradient(90deg, var(--alert) 0 calc(var(--u) * 12), transparent calc(var(--u) * 12) calc(var(--u) * 15));
-}
-
-html[data-skin='brutalista'] .reserve {
-  border: 2px solid var(--border);
-  background: var(--surface);
-}
-
-html[data-skin='brutalista'] .progress-bar {
-  height: 3px;
-  border: 0;
-  background: #c9c5bc;
-}
-
-html[data-skin='brutalista'] .card.next {
-  border-style: solid;
-}
-
-html[data-skin='brutalista'] .tag.combo {
-  background: #141414;
-  border-color: #141414;
-  color: #fff;
-  font-family: var(--chord-font);
-  font-weight: 400;
-}
-
-html[data-skin='brutalista'] .beats i {
-  border-radius: 0;
+html[data-skin='classic'] .beats i.on {
+  background: #111111;
 }
