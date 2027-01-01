@@ -1,14 +1,19 @@
 import { burst, filter, gain, osc, sustained, tone } from '../dsp.js';
 
-// Additive piano: inharmonic partials with per-partial decay, detuned strings and a soft hammer, in a small room.
+// Bright additive piano: inharmonic partials with per-partial decay, detuned strings and a crisp hammer.
 const PARTIALS = [
   [1, 1, 0],
-  [2, 0.38, 0.5],
-  [3, 0.2, 0.32],
-  [4, 0.11, 0.22],
-  [5, 0.065, 0.16],
-  [6, 0.04, 0.12],
-  [7, 0.025, 0.09],
+  [2, 0.5, 0.7],
+  [3, 0.32, 0.55],
+  [4, 0.22, 0.42],
+  [5, 0.15, 0.34],
+  [6, 0.11, 0.28],
+  [7, 0.08, 0.23],
+  [8, 0.06, 0.19],
+  [9, 0.045, 0.16],
+  [10, 0.032, 0.13],
+  [11, 0.024, 0.11],
+  [12, 0.018, 0.09],
 ];
 
 function roomImpulse(ctx) {
@@ -27,25 +32,30 @@ function roomImpulse(ctx) {
 }
 
 export default {
-  trim: 0.6,
+  trim: 0.75,
   sfxTrim: 0.9,
 
   chain(ctx, out) {
     const highpass = filter(ctx, 'highpass', 40, 0.7, out);
-    const input = filter(ctx, 'lowpass', 8500, 0.5, highpass);
+    const shelf = ctx.createBiquadFilter();
+    shelf.type = 'highshelf';
+    shelf.frequency.value = 2600;
+    shelf.gain.value = 5.5;
+    shelf.connect(highpass);
+    const input = filter(ctx, 'lowpass', 12500, 0.5, shelf);
     if (ctx.createConvolver) {
       const convolver = ctx.createConvolver();
       convolver.buffer = roomImpulse(ctx);
-      input.connect(gain(ctx, 0.22, convolver));
+      input.connect(gain(ctx, 0.18, convolver));
       convolver.connect(highpass);
     }
     return input;
   },
 
   voice(ctx, input, { freq, peak }, res) {
-    const envelope = { attack: 0.004, decay: 0.45, sustain: 0.3, release: 0.35 };
+    const envelope = { attack: 0.003, decay: 0.42, sustain: 0.28, release: 0.35 };
     burst(ctx, input, res.white, {
-      t: ctx.currentTime, duration: 0.018, level: peak * 0.35, type: 'bandpass', freq: Math.min(freq * 5, 4800), q: 1.2,
+      t: ctx.currentTime, duration: 0.02, level: peak * 0.45, type: 'bandpass', freq: Math.min(freq * 8, 6500), q: 1.1,
     });
 
     return sustained(ctx, input, peak, envelope, (amp, t) => {

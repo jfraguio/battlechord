@@ -1,6 +1,6 @@
 import { burst, filter, gain, osc, shaper, sustained, tone } from '../dsp.js';
 
-// Overdriven electric guitar: detuned saws and pulse into a hard clipper and a cabinet-style filter.
+// Dirty fuzz guitar: detuned saws and pulse slammed through a hard clipper, a bit-crusher and a boxy cabinet.
 export default {
   trim: 0.75,
   sfxTrim: 1.15,
@@ -8,27 +8,32 @@ export default {
   chain: (ctx, out) => filter(ctx, 'highpass', 75, 0.7, out),
 
   voice(ctx, input, { freq, peak }, res) {
-    const envelope = { attack: 0.002, decay: 0.12, sustain: 0.5, release: 0.09 };
-    const highpass = filter(ctx, 'highpass', 110, 0.7, input);
-    const post = gain(ctx, 0.2, highpass);
-    const cabinet = filter(ctx, 'lowpass', 3200, 1.2, post);
-    const clip = shaper(ctx, res.hard, cabinet);
-    const preamp = gain(ctx, 8, clip);
+    const envelope = { attack: 0.002, decay: 0.11, sustain: 0.52, release: 0.09 };
+    const highpass = filter(ctx, 'highpass', 120, 0.7, input);
+    const post = gain(ctx, 0.17, highpass);
+    const cabinet = filter(ctx, 'lowpass', 2800, 1.5, post);
+    const crush = shaper(ctx, res.crush, cabinet);
+    const clip = shaper(ctx, res.hard, crush);
+    const preamp = gain(ctx, 16, clip);
 
     return sustained(ctx, preamp, peak, envelope, (amp, t) => {
-      cabinet.frequency.setValueAtTime(3600, t);
-      cabinet.frequency.setTargetAtTime(2300, t, 0.06);
+      cabinet.frequency.setValueAtTime(3200, t);
+      cabinet.frequency.setTargetAtTime(1750, t, 0.055);
 
-      // Pick transient, distorted along with the strings.
+      // Pick scrape and a little string noise, crushed along with the notes.
       burst(ctx, amp, res.white, {
-        t, duration: 0.016, level: 0.65, type: 'bandpass', freq: Math.min(freq * 7, 5200), q: 1.4,
+        t, duration: 0.02, level: 0.85, type: 'bandpass', freq: Math.min(freq * 7, 5200), q: 1.2,
+      });
+      burst(ctx, amp, res.grain, {
+        t: t + 0.006, duration: 0.028, level: 0.35, type: 'highpass', freq: 2100,
       });
 
       return [
-        osc(ctx, 'sawtooth', freq, gain(ctx, 0.5, amp), -7),
-        osc(ctx, 'sawtooth', freq, gain(ctx, 0.5, amp), 7),
-        osc(ctx, res.pulse30, freq, gain(ctx, 0.22, amp)),
-        osc(ctx, 'square', freq / 2, gain(ctx, 0.12, amp)),
+        osc(ctx, 'sawtooth', freq, gain(ctx, 0.46, amp), -13),
+        osc(ctx, 'sawtooth', freq, gain(ctx, 0.46, amp), 13),
+        osc(ctx, 'sawtooth', freq, gain(ctx, 0.32, amp)),
+        osc(ctx, res.pulse30, freq, gain(ctx, 0.24, amp)),
+        osc(ctx, 'square', freq / 2, gain(ctx, 0.18, amp)),
       ];
     });
   },
