@@ -112,9 +112,10 @@ export function createEngine() {
     victory: () => effect('victory'),
     defeat: () => effect('defeat'),
 
-    previewChord(notes, duration = 550) {
+    previewChord(notes, duration = 750) {
       if (!ctx) return;
-      const voices = notes.map((note) => createVoice(skin, note, 90));
+      // Slightly louder than a normal key press so the chord stands out over the hit effect.
+      const voices = notes.map((note) => createVoice(skin, note, 112));
       setTimeout(() => voices.forEach((voice) => voice.release()), duration);
     },
 
