@@ -1,3 +1,4 @@
+import { DIFFICULTIES, rulesFor } from '../config.js';
 import { LEVELS, levelChords } from '../core/levels.js';
 import { BUSES } from '../core/storage.js';
 import { CHORDS, NOTE_NAMES, pitchClass } from '../core/theory.js';
@@ -123,7 +124,7 @@ export function renderInputStatus({ midi, hasKeyboard }) {
   return playable;
 }
 
-export function setupSettings({ save, onMix, onTempo, onMotion, onSkin, onPreview }) {
+export function setupSettings({ save, onMix, onTempo, onDifficulty, onMotion, onSkin, onPreview }) {
   byId('mixer').replaceChildren(...BUSES.map((bus) => {
     const output = element('output', { for: `vol-${bus}` });
     const range = element('input', { type: 'range', id: `vol-${bus}`, min: 0, max: 100, step: 1 });
@@ -152,6 +153,23 @@ export function setupSettings({ save, onMix, onTempo, onMotion, onSkin, onPrevie
     showTempo();
     onTempo(Number(tempo.value));
   });
+
+  const showDifficulty = (id) => {
+    const rules = rulesFor(id);
+    const rewards = rules.hitRewards
+      .map((tier) => tier.seconds.toLocaleString('es-ES', { maximumFractionDigits: 2 }))
+      .join(' / ');
+    byId('difficulty-hint').textContent =
+      `${DIFFICULTIES[id]?.label ?? ''}: empiezas con ${rules.initialReserve} s y cada acierto suma ${rewards} s según el tramo.`;
+  };
+  for (const radio of document.querySelectorAll('input[name="difficulty"]')) {
+    radio.checked = radio.value === save.difficulty;
+    radio.addEventListener('change', () => {
+      showDifficulty(radio.value);
+      onDifficulty(radio.value);
+    });
+  }
+  showDifficulty(save.difficulty);
 
   for (const radio of document.querySelectorAll('input[name="motion"]')) {
     radio.checked = radio.value === save.motion;

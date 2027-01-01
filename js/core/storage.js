@@ -1,4 +1,4 @@
-import { TEMPO } from '../config.js';
+import { DEFAULT_DIFFICULTY, DIFFICULTIES, TEMPO } from '../config.js';
 
 const KEY = 'battlechord.save.v1';
 export const BUSES = ['master', 'instrument', 'metronome', 'sfx'];
@@ -21,6 +21,7 @@ export function defaults() {
     volumes: { master: 0.8, instrument: 0.8, metronome: 0.6, sfx: 0.8 },
     muted: { master: false, instrument: false, metronome: false, sfx: false },
     tempo: TEMPO.default,
+    difficulty: DEFAULT_DIFFICULTY,
     motion: 'auto',
     midiDevice: 'all',
   };
@@ -45,6 +46,9 @@ export function sanitize(raw) {
     data.muted[bus] = Boolean(raw.muted?.[bus]);
   }
   data.tempo = Math.round(clamp(raw.tempo, TEMPO.min, TEMPO.max, TEMPO.default));
+  if (typeof raw.difficulty === 'string' && Object.hasOwn(DIFFICULTIES, raw.difficulty)) {
+    data.difficulty = raw.difficulty;
+  }
   if (MOTION.includes(raw.motion)) data.motion = raw.motion;
   if (typeof raw.midiDevice === 'string') data.midiDevice = raw.midiDevice;
   return data;
