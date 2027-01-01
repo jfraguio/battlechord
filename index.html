@@ -12,8 +12,16 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/game.css">
   <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/loading.css">
 </head>
 <body>
+  <div class="loader" id="loader" role="status" aria-label="Cargando BattleChord">
+    <div class="loader-word" aria-hidden="true">
+      <span style="--i: 0">B</span><span style="--i: 1">a</span><span style="--i: 2">t</span><span style="--i: 3">t</span><span style="--i: 4">l</span><span style="--i: 5">e</span><span class="loader-chord" style="--i: 6">C</span><span style="--i: 7">h</span><span style="--i: 8">o</span><span style="--i: 9">r</span><span style="--i: 10">d</span>
+    </div>
+    <div class="loader-bar" aria-hidden="true"></div>
+  </div>
+
   <div class="scene" id="scene" aria-hidden="true"></div>
 
   <main id="app">

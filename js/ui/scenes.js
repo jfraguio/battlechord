@@ -184,7 +184,7 @@ function classic(w, h) {
   const blacks = list(whiteCount - 1, (i) => {
     if (i % 7 === 2 || i % 7 === 6) return '';
     return `<rect x="${(i + 1) * keyWidth - keyWidth * 0.3}" y="${keysTop}" width="${keyWidth * 0.6}" height="${(h - keysTop) * 0.62}" rx="${2 * unit}" fill="#111"/>`;
-  }).join('');
+  });
   return svg(w, h, (id) => `
     <defs>
       <linearGradient id="${id}-paper" x1="0" y1="0" x2="1" y2="1">

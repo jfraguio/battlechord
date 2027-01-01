@@ -384,3 +384,14 @@ applyMotion();
 updateInput();
 goHome();
 midi.restore();
+
+const loader = byId('loader');
+if (loader) {
+  const wait = Math.max(0, 1000 - performance.now());
+  setTimeout(() => {
+    requestAnimationFrame(() => {
+      loader.classList.add('done');
+      setTimeout(() => loader.remove(), 400);
+    });
+  }, wait);
+}
