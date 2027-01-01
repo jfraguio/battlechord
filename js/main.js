@@ -1,6 +1,6 @@
 import { createEngine } from './audio/engine.js';
 import { createMetronome } from './audio/metronome.js';
-import { PULSE } from './config.js';
+import { PULSE, rulesFor } from './config.js';
 import { createDetector } from './core/detector.js';
 import { LEVELS, getLevel } from './core/levels.js';
 import { createSequencer } from './core/sequencer.js';
@@ -119,7 +119,7 @@ function stopRun() {
 async function startRun(levelId) {
   stopRun();
   const level = getLevel(levelId);
-  const session = createSession(level, createSequencer(level));
+  const session = createSession(level, createSequencer(level), rulesFor(save.difficulty));
   const current = { level, session, phase: 'starting' };
   run = current;
   view.reset(level, session);
@@ -292,6 +292,10 @@ setupSettings({
   },
   onTempo(tempo) {
     save.tempo = tempo;
+    persist();
+  },
+  onDifficulty(difficulty) {
+    save.difficulty = difficulty;
     persist();
   },
   onMotion(motion) {

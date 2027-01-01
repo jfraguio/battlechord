@@ -9,7 +9,9 @@ export function createSession(level, sequencer, rules = RULES) {
   const hitsPerChord = new Map();
   const stats = { hits: 0, pulseHits: 0, combos: 0, timeGained: 0 };
 
-  let reserve = Math.min(level.initialReserve ?? rules.initialReserve, maxReserve);
+  const startOffset = rules.startOffset ?? rules.initialReserve - RULES.initialReserve;
+  const baseReserve = level.initialReserve ?? RULES.initialReserve;
+  let reserve = Math.min(baseReserve + startOffset, maxReserve);
   let elapsed = 0;
   let step = sequencer.next();
   let upcoming = sequencer.next();

@@ -63,6 +63,7 @@ test('progress and settings survive a reload', () => {
   const data = defaults();
   data.skin = 'classic';
   data.tempo = 100;
+  data.difficulty = 'hard';
   completeLevel(data, 1);
   save(data, () => storage);
   const restored = load(() => storage);
@@ -70,6 +71,7 @@ test('progress and settings survive a reload', () => {
   assert.deepEqual(restored.completed, [1]);
   assert.equal(restored.skin, 'classic');
   assert.equal(restored.tempo, 100);
+  assert.equal(restored.difficulty, 'hard');
 });
 
 test('old skin ids are migrated to the current names', () => {
@@ -83,10 +85,11 @@ test('corrupt or unavailable storage falls back to the defaults', () => {
   const broken = () => { throw new Error('blocked'); };
   assert.deepEqual(load(broken), defaults());
   assert.equal(save(defaults(), broken), false);
-  const data = sanitize({ unlocked: 99, tempo: 'x', volumes: { master: 4 }, motion: 'none', completed: [2, 2, 'a'] });
+  const data = sanitize({ unlocked: 99, tempo: 'x', volumes: { master: 4 }, motion: 'none', difficulty: 'impossible', completed: [2, 2, 'a'] });
   assert.equal(data.unlocked, 10);
   assert.equal(data.tempo, 80);
   assert.equal(data.volumes.master, 1);
   assert.equal(data.motion, 'auto');
+  assert.equal(data.difficulty, 'normal');
   assert.deepEqual(data.completed, [2]);
 });
