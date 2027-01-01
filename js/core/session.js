@@ -18,8 +18,30 @@ export function createSession(level, sequencer, rules = RULES) {
   let stepIndex = 0;
   let outcome = null;
   let criticalArmed = true;
+  let chainRemaining = 0;
+  let chainDuration = 0;
 
   const currentChord = () => CHORDS[step[stepIndex]];
+  const rewardForCount = (count) => rules.hitRewards.find((tier) => count <= tier.upTo).seconds;
+
+  // Time budget for finishing a progression: the rewards of its chords plus the chain bonus.
+  function budgetFor(sequence) {
+    if (sequence.length <= 1) return 0;
+    const pending = new Map();
+    let total = rules.comboBonus;
+    for (const id of sequence) {
+      const extra = pending.get(id) ?? 0;
+      const count = (hitsPerChord.get(id) ?? 0) + extra + 1;
+      pending.set(id, extra + 1);
+      total += rewardForCount(count);
+    }
+    return total;
+  }
+
+  function resetChainBudget(sequence) {
+    chainDuration = budgetFor(sequence);
+    chainRemaining = chainDuration;
+  }
 
   function presentChord() {
     if (pendingNew.delete(step[stepIndex])) {
@@ -37,12 +59,15 @@ export function createSession(level, sequencer, rules = RULES) {
   }
 
   presentChord();
+  resetChainBudget(step);
 
   return {
     get reserve() { return reserve; },
     get elapsed() { return elapsed; },
     get duration() { return duration; },
     get maxReserve() { return maxReserve; },
+    get chainRemaining() { return chainRemaining; },
+    get chainDuration() { return chainDuration; },
     get outcome() { return outcome; },
     get critical() { return reserve <= rules.criticalAt; },
     get step() { return step; },
@@ -57,6 +82,7 @@ export function createSession(level, sequencer, rules = RULES) {
       const used = Math.min(seconds, toWin, reserve);
       elapsed += used;
       reserve -= used;
+      chainRemaining = Math.max(0, chainRemaining - used);
       elapsed = Math.round(elapsed * 1e6) / 1e6;
 
       if (elapsed >= duration - 1e-9) {
@@ -80,7 +106,7 @@ export function createSession(level, sequencer, rules = RULES) {
 
       const comboCompleted = step.length > 1 && stepIndex === step.length - 1;
       const rewards = {
-        chord: rules.hitRewards.find((tier) => count <= tier.upTo).seconds,
+        chord: rewardForCount(count),
         pulse: onPulse ? rules.pulseBonus : 0,
         combo: comboCompleted ? rules.comboBonus : 0,
       };
@@ -100,6 +126,7 @@ export function createSession(level, sequencer, rules = RULES) {
         step = upcoming;
         upcoming = sequencer.next();
         stepIndex = 0;
+        resetChainBudget(step);
       }
       presentChord();
 

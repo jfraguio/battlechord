@@ -1,6 +1,6 @@
 // Starting values for playtesting; tune them here.
 export const RULES = {
-  phaseDuration: 90,
+  phaseDuration: 60,
   initialReserve: 20,
   maxReserve: 30,
   hitRewards: [

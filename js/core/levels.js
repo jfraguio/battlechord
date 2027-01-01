@@ -1,18 +1,25 @@
 const ALL = ['C', 'F', 'G', 'Am', 'Dm', 'Em'];
 
-const LOOP_PAIRS = [['C', 'F'], ['Am', 'F'], ['C', 'G']];
-
-const VARIED_PAIRS = [
-  ['C', 'G'], ['F', 'C'], ['G', 'C'], ['C', 'Am'], ['Am', 'Dm'], ['Dm', 'G'],
-  ['F', 'G'], ['Em', 'Am'], ['G', 'Em'], ['Em', 'F'], ['F', 'Dm'], ['Am', 'F'],
+const LOOP_PAIRS = [
+  ['C', 'F'], ['Am', 'F'], ['C', 'G'], ['F', 'G'], ['G', 'Am'],
+  ['Am', 'Dm'], ['Dm', 'G'], ['Em', 'Am'], ['C', 'Am'], ['F', 'C'],
 ];
 
-const BASE_TRIOS = [['C', 'F', 'G'], ['Am', 'F', 'C']];
+const VARIED_PAIRS = [
+  ...LOOP_PAIRS,
+  ['G', 'C'], ['G', 'Em'], ['Em', 'F'], ['F', 'Dm'], ['Am', 'Em'],
+  ['C', 'Em'], ['Dm', 'C'], ['F', 'Am'], ['Em', 'G'], ['Am', 'G'],
+];
+
+const BASE_TRIOS = [
+  ['C', 'F', 'G'], ['Am', 'F', 'C'], ['C', 'G', 'Am'],
+  ['F', 'G', 'C'], ['Dm', 'G', 'C'], ['Am', 'Dm', 'G'],
+];
 
 const VARIED_TRIOS = [
   ...BASE_TRIOS,
-  ['C', 'Am', 'F'], ['F', 'G', 'C'], ['Dm', 'G', 'C'], ['C', 'Em', 'F'],
-  ['Am', 'Dm', 'G'], ['Am', 'Em', 'F'], ['G', 'Am', 'F'], ['C', 'G', 'Am'],
+  ['C', 'Am', 'F'], ['C', 'Em', 'F'], ['Am', 'Em', 'F'], ['G', 'Am', 'F'],
+  ['F', 'Dm', 'C'], ['C', 'F', 'Am'], ['Em', 'Am', 'Dm'], ['G', 'Em', 'Am'],
 ];
 
 export const LEVELS = [
@@ -75,7 +82,7 @@ export const LEVELS = [
     id: 8,
     title: 'Tríos',
     goal: 'Tocar progresiones de tres acordes.',
-    tip: 'Dos progresiones clásicas: C–F–G y Am–F–C.',
+    tip: 'Progresiones de tres acordes encadenados: C–F–G, Am–F–C y más variaciones.',
     progressions: BASE_TRIOS,
     introduceProgressions: true,
   },
@@ -92,7 +99,7 @@ export const LEVELS = [
     goal: 'Superar un desafío final equilibrado.',
     tip: 'Acordes sueltos, parejas y tríos. Todo lo que has aprendido.',
     chords: ALL,
-    progressions: [...LOOP_PAIRS, ['Dm', 'G'], ...BASE_TRIOS, ['Dm', 'G', 'C'], ['C', 'Am', 'F']],
+    progressions: [...VARIED_PAIRS, ...VARIED_TRIOS],
   },
 ];
 

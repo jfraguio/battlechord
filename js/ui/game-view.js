@@ -50,6 +50,8 @@ export function createGameView() {
 
   let feedbackTimer = null;
   let shownBeat = null;
+  let chainMeter = null;
+  let chainFill = null;
   const shown = {};
 
   function write(key, value, apply) {
@@ -94,6 +96,8 @@ export function createGameView() {
         );
         single.append(chordCard(step[0], 'current solo'), next);
         targets.replaceChildren(single);
+        chainMeter = null;
+        chainFill = null;
         return;
       }
 
@@ -108,7 +112,17 @@ export function createGameView() {
         item.append(element('span', 'symbol', id), marker);
         sequence.append(item);
       });
-      targets.replaceChildren(sequence);
+
+      const wrap = element('div', 'sequence-wrap');
+      chainMeter = element('div', 'chain-meter');
+      chainMeter.setAttribute('role', 'progressbar');
+      chainMeter.setAttribute('aria-label', 'Tiempo para completar la progresión');
+      chainMeter.setAttribute('aria-valuemin', '0');
+      chainFill = element('span', 'chain-fill');
+      chainMeter.append(chainFill);
+      wrap.append(sequence, chainMeter);
+      for (const key of ['chainWidth', 'chainValue', 'chainNow']) delete shown[key];
+      targets.replaceChildren(wrap);
     },
 
     update(session) {
@@ -127,6 +141,18 @@ export function createGameView() {
       write('progressScale', (session.elapsed / session.duration).toFixed(4), (value) => {
         progressFill.style.transform = `scaleX(${value})`;
       });
+      if (chainMeter && session.chainDuration > 0) {
+        write('chainWidth', (session.chainRemaining / session.chainDuration).toFixed(4), (value) => {
+          chainFill.style.transform = `scaleX(${value})`;
+        });
+        write('chainValue', session.chainRemaining.toFixed(2), () => {
+          chainMeter.setAttribute('aria-valuemax', session.chainDuration.toFixed(1));
+          chainMeter.setAttribute('aria-valuenow', session.chainRemaining.toFixed(1));
+        });
+        write('chainNow', seconds(session.chainRemaining), (value) => {
+          chainMeter.setAttribute('aria-valuetext', `${value} s para completar la progresión`);
+        });
+      }
     },
 
     beat(index) {

@@ -54,6 +54,13 @@ test('progression phases only use prepared sequences', () => {
   }
 });
 
+test('pair and trio phases rotate through a varied set of progressions', () => {
+  for (const id of [6, 7, 8, 9]) {
+    const unique = new Set(take(getLevel(id), 40, 5).map((step) => step.join()));
+    assert.ok(unique.size >= 6, `phase ${id}: only ${unique.size} progressions`);
+  }
+});
+
 test('phase 10 mixes single chords, pairs and trios', () => {
   const sizes = new Set(take(getLevel(10), 40).map((step) => step.length));
   assert.deepEqual([...sizes].sort(), [1, 2, 3]);

@@ -29,7 +29,33 @@ test('surviving for the whole duration wins', () => {
     outcome = session.advance(2);
   }
   assert.deepEqual(outcome, ['won']);
-  assert.equal(session.elapsed, 90);
+  assert.equal(session.elapsed, 60);
+});
+
+test('progressions show a chain timer built from chord rewards and the combo bonus', () => {
+  const session = createSession(level, fixed(['C', 'F'], ['C', 'F']));
+  assert.equal(session.chainDuration, 7);
+  assert.equal(session.chainRemaining, 7);
+  session.advance(2);
+  assert.equal(session.chainRemaining, 5);
+  const first = session.hit();
+  assert.equal(first.comboCompleted, false);
+  assert.equal(session.chainRemaining, 5);
+  session.advance(1);
+  const combo = session.hit();
+  assert.equal(combo.comboCompleted, true);
+  assert.equal(session.chainDuration, 7);
+  assert.equal(session.chainRemaining, 7);
+});
+
+test('single-chord steps and expired chains have no remaining chain time', () => {
+  const single = createSession(level, fixed(['C']));
+  assert.equal(single.chainDuration, 0);
+  assert.equal(single.chainRemaining, 0);
+
+  const pair = createSession(level, fixed(['C', 'F']));
+  pair.advance(10);
+  assert.equal(pair.chainRemaining, 0);
 });
 
 test('the reward per chord drops after 5 and 15 hits', () => {

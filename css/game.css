@@ -252,12 +252,37 @@
   font-size: calc(var(--u) * 17);
 }
 
+.sequence-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  width: 100%;
+}
+
 .sequence {
   display: flex;
   gap: calc(var(--u) * 10);
   align-items: stretch;
   justify-content: center;
   width: 100%;
+}
+
+.chain-meter {
+  position: relative;
+  width: min(70%, calc(var(--u) * 240));
+  height: max(4px, calc(var(--u) * 5));
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--metal);
+}
+
+.chain-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(1);
 }
 
 .sequence .card {
