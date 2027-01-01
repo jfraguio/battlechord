@@ -171,20 +171,11 @@ function synthwaveArcade(w, h) {
     <path d="M0 ${horizon}H${w}" stroke="#5df4ff" stroke-width="2" opacity=".8"/>`);
 }
 
-// Clean white paper, a barely-there staff and a crisp monochrome piano keyboard along the bottom.
+// Clean white paper with a barely-there musical staff.
 function classic(w, h) {
   const unit = Math.min(w, h) / 360;
-  const staffTop = h * 0.15;
+  const staffTop = h * 0.16;
   const staffGap = 10 * unit;
-  const keysTop = h * 0.83;
-  const whiteCount = Math.max(14, Math.ceil(w / (44 * unit)));
-  const keyWidth = w / whiteCount;
-  const whites = list(whiteCount, (i) => `
-    <rect x="${i * keyWidth}" y="${keysTop}" width="${keyWidth}" height="${h - keysTop}" fill="${i % 2 ? '#fbfbf9' : '#ffffff'}" stroke="#111" stroke-width="${1 * unit}"/>`);
-  const blacks = list(whiteCount - 1, (i) => {
-    if (i % 7 === 2 || i % 7 === 6) return '';
-    return `<rect x="${(i + 1) * keyWidth - keyWidth * 0.29}" y="${keysTop}" width="${keyWidth * 0.58}" height="${(h - keysTop) * 0.6}" rx="${1.5 * unit}" fill="#111"/>`;
-  });
   return svg(w, h, (id) => `
     <defs>
       <linearGradient id="${id}-paper" x1="0" y1="0" x2="0" y2="1">
@@ -192,11 +183,9 @@ function classic(w, h) {
       </linearGradient>
     </defs>
     <rect width="${w}" height="${h}" fill="url(#${id}-paper)"/>
-    <g stroke="#111" stroke-width="${1 * unit}" opacity=".09">
+    <g stroke="#111" stroke-width="${1 * unit}" opacity=".08">
       ${list(5, (i) => `<path d="M0 ${staffTop + i * staffGap * 2}H${w}"/>`)}
-    </g>
-    <g>${whites}${blacks}</g>
-    <rect x="0" y="${keysTop - 1.5 * unit}" width="${w}" height="${1.5 * unit}" fill="#111"/>`);
+    </g>`);
 }
 
 const SCENES = {

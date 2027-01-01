@@ -10,7 +10,7 @@ export default {
   voice(ctx, input, { freq, peak }, res) {
     const envelope = { attack: 0.002, decay: 0.11, sustain: 0.52, release: 0.09 };
     const highpass = filter(ctx, 'highpass', 120, 0.7, input);
-    const post = gain(ctx, 0.17, highpass);
+    const post = gain(ctx, 0.065, highpass);
     const cabinet = filter(ctx, 'lowpass', 2800, 1.5, post);
     const crush = shaper(ctx, res.crush, cabinet);
     const clip = shaper(ctx, res.hard, crush);

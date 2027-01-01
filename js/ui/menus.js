@@ -124,7 +124,7 @@ export function renderInputStatus({ midi, hasKeyboard }) {
   return playable;
 }
 
-export function setupSettings({ save, onMix, onTempo, onDifficulty, onMotion, onSkin, onPreview }) {
+export function setupSettings({ save, onMix, onTempo, onDifficulty, onMotion, onSkin, onPreview, onResetProgress }) {
   byId('mixer').replaceChildren(...BUSES.map((bus) => {
     const output = element('output', { for: `vol-${bus}` });
     const range = element('input', { type: 'range', id: `vol-${bus}`, min: 0, max: 100, step: 1 });
@@ -170,6 +170,13 @@ export function setupSettings({ save, onMix, onTempo, onDifficulty, onMotion, on
     });
   }
   showDifficulty(save.difficulty);
+
+  const resetButton = byId('btn-reset-progress');
+  resetButton.addEventListener('click', () => {
+    if (!window.confirm('¿Reiniciar todos los progresos? Se borrarán las fases superadas y volverás a empezar desde la fase 1.')) return;
+    onResetProgress();
+    byId('reset-status').textContent = 'Progreso reiniciado.';
+  });
 
   for (const radio of document.querySelectorAll('input[name="motion"]')) {
     radio.checked = radio.value === save.motion;

@@ -2,7 +2,7 @@ import { burst, filter, gain, osc, shaper, sustained, tone } from '../dsp.js';
 
 // Two detuned saws with a discreet chorus.
 export default {
-  trim: 1.5,
+  trim: 1.48,
   sfxTrim: 1.1,
 
   chain(ctx, out) {

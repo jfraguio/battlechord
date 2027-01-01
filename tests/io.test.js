@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createVoicePool } from '../js/audio/voice-pool.js';
-import { completeLevel, defaults, load, sanitize, save } from '../js/core/storage.js';
+import { completeLevel, defaults, load, resetProgress, sanitize, save } from '../js/core/storage.js';
 import { CHORDS } from '../js/core/theory.js';
 import { KEY_MAP } from '../js/input/computer-keyboard.js';
 import { parseMidiMessage } from '../js/input/midi.js';
@@ -72,6 +72,21 @@ test('progress and settings survive a reload', () => {
   assert.equal(restored.skin, 'classic');
   assert.equal(restored.tempo, 100);
   assert.equal(restored.difficulty, 'hard');
+});
+
+test('resetting progress keeps the settings', () => {
+  const data = defaults();
+  data.skin = 'classic';
+  data.tempo = 110;
+  data.difficulty = 'hard';
+  completeLevel(data, 1);
+  completeLevel(data, 2);
+  resetProgress(data);
+  assert.equal(data.unlocked, 1);
+  assert.deepEqual(data.completed, []);
+  assert.equal(data.skin, 'classic');
+  assert.equal(data.tempo, 110);
+  assert.equal(data.difficulty, 'hard');
 });
 
 test('old skin ids are migrated to the current names', () => {
