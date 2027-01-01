@@ -112,6 +112,12 @@ export function createEngine() {
     victory: () => effect('victory'),
     defeat: () => effect('defeat'),
 
+    previewChord(notes, duration = 550) {
+      if (!ctx) return;
+      const voices = notes.map((note) => createVoice(skin, note, 90));
+      setTimeout(() => voices.forEach((voice) => voice.release()), duration);
+    },
+
     preview(id, kind) {
       if (!ctx) return;
       const target = getSkin(id);

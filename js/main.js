@@ -210,9 +210,10 @@ function completeHit(completedAt) {
   handle(result.events);
 }
 
-// Hack: Shift + Space counts the chord on screen as correctly played.
+// Hack: Shift + Space plays the chord on screen and counts it as correctly played.
 function hackHit() {
   if (run?.phase !== 'playing') return;
+  engine.previewChord(run.session.chord.notes);
   advance(performance.now());
   if (run.phase !== 'playing') return;
   completeHit(performance.now());
