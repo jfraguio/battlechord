@@ -1,8 +1,8 @@
-import { burst, fmTone, gain, osc, sustained, tone } from '../dsp.js';
+import { burst, filter, fmTone, gain, osc, sustained, tone } from '../dsp.js';
 
-// Triangle with a short 1:2 FM strike: a tuned percussive machine.
+// Bright detuned saws with a resonant filter stab: a high, energetic techno synth.
 export default {
-  trim: 0.56,
+  trim: 0.55,
   sfxTrim: 1,
 
   chain(ctx, out) {
@@ -13,17 +13,30 @@ export default {
     compressor.attack.value = 0.004;
     compressor.release.value = 0.12;
     compressor.connect(out);
-    return compressor;
+    return filter(ctx, 'highpass', 70, 0.7, compressor);
   },
 
   voice(ctx, input, { freq, peak }) {
-    const envelope = { attack: 0.003, decay: 0.12, sustain: 0.6, release: 0.085 };
-    return sustained(ctx, input, peak, envelope, (amp, t) => {
-      const carrier = osc(ctx, 'triangle', freq, amp);
-      const depth = gain(ctx, 0, carrier.frequency);
-      depth.gain.setValueAtTime(freq * 3, t);
-      depth.gain.setTargetAtTime(freq * 0.2, t, 0.022);
-      return [carrier, osc(ctx, 'sine', freq * 2, depth)];
+    const envelope = { attack: 0.003, decay: 0.14, sustain: 0.55, release: 0.09 };
+    const lowpass = filter(ctx, 'lowpass', 5200, 5, input);
+
+    return sustained(ctx, lowpass, peak, envelope, (amp, t) => {
+      lowpass.frequency.setValueAtTime(5600, t);
+      lowpass.frequency.setTargetAtTime(1700, t, 0.065);
+
+      // Bright metallic strike on top of the filtered stack.
+      fmTone(ctx, input, {
+        t, duration: 0.055, freq: freq * 2, ratio: 2.01, index: 2.4, level: peak * 0.5,
+      });
+
+      const high = freq * 2;
+      return [
+        osc(ctx, 'sawtooth', high, gain(ctx, 0.36, amp), -9),
+        osc(ctx, 'sawtooth', high, gain(ctx, 0.36, amp), 9),
+        osc(ctx, 'sawtooth', high, gain(ctx, 0.28, amp)),
+        osc(ctx, 'sawtooth', freq, gain(ctx, 0.34, amp)),
+        osc(ctx, 'square', freq, gain(ctx, 0.14, amp)),
+      ];
     });
   },
 
@@ -35,7 +48,7 @@ export default {
 
   hit(ctx, out, t, { freq, onPulse }, res) {
     burst(ctx, out, res.white, { t, duration: 0.035, level: 0.6, freq: 1400, q: 2 });
-    fmTone(ctx, out, { t, duration: 0.12, freq, ratio: 2, index: 3, level: 0.4 });
+    fmTone(ctx, out, { t, duration: 0.12, freq: freq * 2, ratio: 2, index: 3, level: 0.32 });
     burst(ctx, out, res.white, { t: t + 0.015, duration: 0.028, level: 0.32, type: 'highpass', freq: 6500 });
     if (onPulse) {
       for (const delay of [0.035, 0.055]) {
@@ -46,7 +59,7 @@ export default {
 
   combo(ctx, out, t, { freq, onPulse }, res) {
     tone(ctx, out, { t, duration: 0.11, freq: 180, to: 90, level: 0.36 });
-    fmTone(ctx, out, { t, duration: 0.12, freq, ratio: 2, index: 2.5, level: 0.18 });
+    fmTone(ctx, out, { t, duration: 0.12, freq: freq * 2, ratio: 2, index: 2.5, level: 0.18 });
     burst(ctx, out, res.white, { t, duration: 0.06, level: 0.25, type: 'lowpass', freq: 1800 });
     tone(ctx, out, { t: t + 0.12, duration: 0.2, freq: 130, to: 42, level: 0.47 });
     burst(ctx, out, res.white, { t: t + 0.12, duration: 0.09, level: 0.25, type: 'lowpass', freq: 900 });
@@ -60,7 +73,7 @@ export default {
 
   victory(ctx, out, t, { freq }) {
     [1, 1.25, 1.5, 2].forEach((ratio, i) => {
-      fmTone(ctx, out, { t: t + i * 0.11, duration: i === 3 ? 0.9 : 0.45, freq: freq * ratio, ratio: 2, index: 2, level: 0.22 });
+      fmTone(ctx, out, { t: t + i * 0.11, duration: i === 3 ? 0.9 : 0.45, freq: freq * ratio * 2, ratio: 2, index: 2, level: 0.22 });
     });
   },
 

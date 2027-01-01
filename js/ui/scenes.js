@@ -21,7 +21,7 @@ function svg(w, h, draw) {
 }
 
 // Pixel-art industrial fortress under a scarlet sky.
-function oldSchool(w, h) {
+function dirty(w, h) {
   const pixel = Math.max(2, Math.round(Math.min(w, h) / 150));
   const width = Math.ceil(w / pixel);
   const height = Math.ceil(h / pixel);
@@ -94,7 +94,7 @@ function oldSchool(w, h) {
 }
 
 // Blackened steel, pipes, vents and an off-centre turbine under raking amber light.
-function industrialTechno(w, h) {
+function techno(w, h) {
   const random = seeded(11);
   const unit = Math.min(w, h) / 360;
   return svg(w, h, (id) => {
@@ -171,95 +171,52 @@ function synthwaveArcade(w, h) {
     <path d="M0 ${horizon}H${w}" stroke="#5df4ff" stroke-width="2" opacity=".8"/>`);
 }
 
-// Sparse stars, a soft violet nebula, thin orbits and half a blue planet in a corner.
-function espacial(w, h) {
-  const random = seeded(23);
+// Minimal ivory paper, a fine musical staff and a monochrome piano keyboard along the bottom.
+function classic(w, h) {
   const unit = Math.min(w, h) / 360;
-  const planet = 130 * unit;
+  const staffTop = h * 0.14;
+  const staffGap = 10 * unit;
+  const keysTop = h * 0.8;
+  const whiteCount = Math.max(14, Math.ceil(w / (44 * unit)));
+  const keyWidth = w / whiteCount;
+  const whites = list(whiteCount, (i) => `
+    <rect x="${i * keyWidth}" y="${keysTop}" width="${keyWidth}" height="${h - keysTop}" fill="${i % 2 ? '#fbfbf8' : '#ffffff'}" stroke="#111" stroke-width="${1.2 * unit}"/>`);
+  const blacks = list(whiteCount - 1, (i) => {
+    if (i % 7 === 2 || i % 7 === 6) return '';
+    return `<rect x="${(i + 1) * keyWidth - keyWidth * 0.3}" y="${keysTop}" width="${keyWidth * 0.6}" height="${(h - keysTop) * 0.62}" rx="${2 * unit}" fill="#111"/>`;
+  }).join('');
   return svg(w, h, (id) => `
     <defs>
-      <radialGradient id="${id}-violet"><stop offset="0" stop-color="#9c6eff" stop-opacity=".42"/><stop offset="1" stop-color="#9c6eff" stop-opacity="0"/></radialGradient>
-      <radialGradient id="${id}-blue"><stop offset="0" stop-color="#655bff" stop-opacity=".3"/><stop offset="1" stop-color="#655bff" stop-opacity="0"/></radialGradient>
-      <radialGradient id="${id}-planet" cx=".35" cy=".3" r=".75">
-        <stop offset="0" stop-color="#4bb6e8"/><stop offset=".55" stop-color="#22529e"/><stop offset="1" stop-color="#0b1a42"/>
+      <linearGradient id="${id}-paper" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fbfbf8"/><stop offset=".55" stop-color="#f2f1ec"/><stop offset="1" stop-color="#e4e2dc"/>
+      </linearGradient>
+      <radialGradient id="${id}-halo" cx=".78" cy=".26" r=".55">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <rect width="${w}" height="${h}" fill="#070e24"/>
-    <ellipse cx="${w * 0.18}" cy="${h * 0.26}" rx="${w * 0.42}" ry="${h * 0.34}" fill="url(#${id}-violet)"/>
-    <ellipse cx="${w * 0.78}" cy="${h * 0.12}" rx="${w * 0.36}" ry="${h * 0.24}" fill="url(#${id}-blue)"/>
-    ${list(Math.round((w * h) / 3800), () => `<circle cx="${random() * w}" cy="${random() * h}" r="${(0.4 + random() ** 3 * 1.4) * unit}" fill="#eaf6ff" opacity="${0.25 + random() * 0.65}"/>`)}
-    <g fill="none" stroke="#52d9ff" stroke-width="1" opacity=".3">
-      <ellipse cx="${w}" cy="${h}" rx="${planet * 1.9}" ry="${planet * 0.85}" transform="rotate(-24 ${w} ${h})"/>
-      <ellipse cx="${w * 0.04}" cy="${h * 0.02}" rx="${w * 0.34}" ry="${h * 0.2}" transform="rotate(-18)"/>
-      <ellipse cx="0" cy="${h * 0.82}" rx="${w * 0.3}" ry="${h * 0.34}"/>
+    <rect width="${w}" height="${h}" fill="url(#${id}-paper)"/>
+    <rect width="${w}" height="${h}" fill="url(#${id}-halo)"/>
+    <g stroke="#111" stroke-width="${1 * unit}" opacity=".16">
+      ${list(5, (i) => `<path d="M0 ${staffTop + i * staffGap * 2}H${w}"/>`)}
     </g>
-    <circle cx="${w + planet * 0.12}" cy="${h + planet * 0.1}" r="${planet}" fill="url(#${id}-planet)"/>
-    <circle cx="${w + planet * 0.12}" cy="${h + planet * 0.1}" r="${planet}" fill="none" stroke="#9fe9ff" stroke-width="${1.5 * unit}" opacity=".7"/>`);
-}
-
-// Right-angle circuit traces opening towards the corners, with fixed scanlines.
-function cyberpunk(w, h) {
-  const random = seeded(31);
-  const unit = Math.min(w, h) / 360;
-  const traces = [[0, 0, 1, 1], [w, 0, -1, 1], [0, h, 1, -1], [w, h, -1, -1]].flatMap(([cx, cy, sx, sy]) =>
-    Array.from({ length: 7 }, (_, i) => {
-      const startX = cx + sx * (w * 0.06 + random() * w * 0.2);
-      const startY = cy + sy * (h * 0.14 + i * h * 0.04);
-      const turnX = cx + sx * (14 + i * 13) * unit;
-      const color = random() > 0.72 ? '#5eeddf' : '#2c7d4a';
-      const end = `${turnX} ${cy}`;
-      return `
-        <path d="M${startX} ${startY}H${turnX}V${end.split(' ')[1]}" fill="none" stroke="${color}" stroke-width="${1.5 * unit}" opacity="${0.45 + random() * 0.4}"/>
-        <circle cx="${startX}" cy="${startY}" r="${3.5 * unit}" fill="#0b1010" stroke="${color}" stroke-width="${1.5 * unit}"/>
-        <rect x="${turnX - 2.5 * unit}" y="${startY - 2.5 * unit}" width="${5 * unit}" height="${5 * unit}" fill="${color}"/>
-        ${random() > 0.6 ? `<rect x="${startX + sx * -26 * unit}" y="${startY - 1.5 * unit}" width="${14 * unit}" height="${3 * unit}" fill="#a7ff36" opacity=".8"/>` : ''}`;
-    }));
-  return svg(w, h, (id) => `
-    <defs>
-      <radialGradient id="${id}-glow"><stop offset="0" stop-color="#a7ff36" stop-opacity=".2"/><stop offset="1" stop-color="#a7ff36" stop-opacity="0"/></radialGradient>
-      <pattern id="${id}-scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#edf6e5" opacity=".06"/></pattern>
-    </defs>
-    <rect width="${w}" height="${h}" fill="#0b1010"/>
-    ${[[0, h * 0.3], [w, h * 0.7], [w * 0.7, 0], [w * 0.25, h]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${110 * unit}" fill="url(#${id}-glow)"/>`).join('')}
-    ${traces.join('')}
-    <rect width="${w}" height="${h}" fill="url(#${id}-scan)"/>`);
-}
-
-// Printed concrete: hard blocks from the bottom edge, a cropped red disc and a diagonal.
-function brutalista(w, h) {
-  const unit = Math.min(w, h) / 360;
-  const block = (x, width, height, color) => `<rect x="${x}" y="${h - height}" width="${width}" height="${height}" fill="${color}"/>`;
-  const windows = (x, y, rows, color) => list(rows, (i) => `<rect x="${x}" y="${y + i * 13 * unit}" width="${26 * unit}" height="${5 * unit}" fill="${color}"/>`);
-  return svg(w, h, (id) => `
-    <defs>
-      <filter id="${id}-grain" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/>
-        <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .19  0 0 0 0 .17  0 0 0 .5 0"/>
-      </filter>
-    </defs>
-    <rect width="${w}" height="${h}" fill="#eeece6"/>
-    <rect width="${w}" height="${h}" filter="url(#${id}-grain)" opacity=".45"/>
-    <circle cx="${w}" cy="${h * 0.3}" r="${62 * unit}" fill="#d71e20"/>
-    <path d="M0 ${h * 0.26}L${110 * unit} 0H${138 * unit}L0 ${h * 0.26 + 40 * unit}Z" fill="#d71e20"/>
-    ${block(0, 34 * unit, h * 0.4, '#141414')}
-    ${block(34 * unit, 24 * unit, h * 0.27, '#807b74')}
-    ${block(58 * unit, 40 * unit, h * 0.13, '#141414')}
-    ${windows(4 * unit, h * 0.64, 5, '#eeece6')}
-    ${block(w - 42 * unit, 42 * unit, h * 0.34, '#807b74')}
-    ${block(w - 80 * unit, 38 * unit, h * 0.2, '#141414')}
-    ${block(w - 104 * unit, 24 * unit, h * 0.09, '#807b74')}
-    ${windows(w - 34 * unit, h * 0.7, 5, '#141414')}`);
+    <g stroke="#111" opacity=".08">
+      ${list(11, (i) => `<path d="M${w * (i / 10)} 0V${keysTop}"/>`)}
+    </g>
+    <circle cx="${w * 0.82}" cy="${h * 0.24}" r="${58 * unit}" fill="none" stroke="#111" stroke-width="${1.2 * unit}" opacity=".22"/>
+    <circle cx="${w * 0.82}" cy="${h * 0.24}" r="${34 * unit}" fill="none" stroke="#111" stroke-width="${1 * unit}" opacity=".14"/>
+    <path d="M${w * 0.7} ${h * 0.24}H${w * 0.94}" stroke="#111" stroke-width="${1 * unit}" opacity=".14"/>
+    <g>${whites}${blacks}</g>
+    <rect x="0" y="${keysTop - 2 * unit}" width="${w}" height="${2 * unit}" fill="#111"/>
+    <rect x="0" y="${keysTop}" width="${w}" height="${h - keysTop}" fill="#111" opacity=".05"/>`);
 }
 
 const SCENES = {
-  'old-school': oldSchool,
-  'industrial-techno': industrialTechno,
+  dirty,
+  techno,
   'synthwave-arcade': synthwaveArcade,
-  espacial,
-  cyberpunk,
-  brutalista,
+  classic,
 };
 
 export function renderScene(container, skinId, width = window.innerWidth, height = window.innerHeight) {
-  container.replaceChildren((SCENES[skinId] ?? oldSchool)(Math.max(1, width), Math.max(1, height)));
+  container.replaceChildren((SCENES[skinId] ?? dirty)(Math.max(1, width), Math.max(1, height)));
 }

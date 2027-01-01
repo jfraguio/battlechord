@@ -23,7 +23,7 @@
   --chord-font: var(--font-display);
 }
 
-[data-skin='old-school'] {
+[data-skin='dirty'] {
   --bg: #120d0d;
   --surface: #221c1c;
   --surface-alpha: rgb(34 28 28 / 0.94);
@@ -54,7 +54,7 @@
   --key-radius: 0px;
 }
 
-[data-skin='industrial-techno'] {
+[data-skin='techno'] {
   --bg: #101215;
   --surface: #23272a;
   --surface-alpha: rgb(35 39 42 / 0.95);
@@ -118,96 +118,37 @@
   --key-dot-on: #5df4ff;
 }
 
-[data-skin='espacial'] {
-  --bg: #070e24;
-  --surface: #101d3a;
-  --surface-alpha: rgb(16 29 58 / 0.86);
-  --metal: #2c4272;
-  --text: #eaf6ff;
-  --muted: #a9bddc;
-  --accent: #52d9ff;
-  --accent-2: #9c6eff;
-  --on-accent: #070e24;
-  --alert: #ff9db4;
-  --border: #3f8fc4;
-  --border-width: 1px;
-  --radius: 4px;
-  --panel-shadow: inset 0 1px 0 rgb(234 246 255 / 0.45), 0 0 calc(var(--u) * 12) rgb(101 91 255 / 0.25);
-  --panel-clip: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-ui: 'Space Grotesk', system-ui, sans-serif;
-  --font-num: 'Space Grotesk', system-ui, sans-serif;
-  --symbol-color: #f4fbff;
-  --symbol-shadow: 0 0 calc(var(--u) * 2) #52d9ff, 0 0 calc(var(--u) * 9) rgb(101 91 255 / 0.85);
-  --key-white: #e8eef2;
-  --key-black: #111c3c;
-  --key-edge: #050a1a;
-  --key-target: #0f8fb8;
-  --key-pressed: #25b9e6;
-  --key-dot-on: #ffffff;
-  --key-radius: 3px;
-}
-
-[data-skin='cyberpunk'] {
-  --bg: #0b1010;
-  --surface: #132019;
-  --surface-alpha: rgb(19 32 25 / 0.95);
-  --metal: #2c7d4a;
-  --text: #edf6e5;
-  --muted: #a9c3a7;
-  --accent: #a7ff36;
-  --accent-2: #5eeddf;
-  --on-accent: #0b1010;
-  --alert: #ffd23f;
-  --border: #2c7d4a;
-  --panel-clip: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-ui: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-num: 'IBM Plex Mono', ui-monospace, monospace;
-  --display-weight: 800;
-  --symbol-color: #a7ff36;
-  --symbol-shadow: none;
-  --key-white: #cfdacf;
-  --key-black: #1d2220;
-  --key-edge: #050807;
-  --key-target: #1f7a39;
-  --key-pressed: #7fd916;
-  --key-dot-on: #f6ffe9;
-  --key-radius: 0px;
-}
-
-[data-skin='brutalista'] {
-  --bg: #eeece6;
-  --surface: #fbf9f4;
-  --surface-alpha: #fbf9f4;
-  --metal: #807b74;
-  --text: #141414;
-  --muted: #4d4a46;
-  --accent: #d71e20;
-  --accent-2: #141414;
+[data-skin='classic'] {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-alpha: rgb(255 255 255 / 0.93);
+  --metal: #b8b6b0;
+  --text: #111111;
+  --muted: #62605c;
+  --accent: #111111;
+  --accent-2: #111111;
   --on-accent: #ffffff;
-  --alert: #d71e20;
-  --border: #141414;
-  --border-width: 3px;
-  --panel-shadow: calc(var(--u) * 4) calc(var(--u) * 4) 0 #141414;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-ui: 'Barlow Condensed', 'Archivo Narrow', sans-serif;
-  --font-num: 'Archivo Black', system-ui, sans-serif;
-  --logo-font: 'Archivo Black', system-ui, sans-serif;
-  --chord-font: 'Archivo Black', system-ui, sans-serif;
-  --chord-weight: 400;
-  --ui-weight: 700;
-  --symbol-color: #d71e20;
+  --alert: #3d3b38;
+  --border: #111111;
+  --border-width: 1px;
+  --radius: 2px;
+  --panel-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgb(17 17 17 / 0.08);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-ui: 'Archivo', system-ui, sans-serif;
+  --font-num: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-weight: 700;
+  --chord-weight: 500;
+  --symbol-color: #111111;
   --symbol-shadow: none;
-  --key-white: #fbf6e9;
-  --key-black: #141414;
-  --key-edge: #141414;
-  --key-target: #d71e20;
-  --key-pressed: #d71e20;
+  --key-white: #ffffff;
+  --key-black: #111111;
+  --key-edge: #c9c7c1;
+  --key-target: #111111;
+  --key-pressed: #3a3a3a;
   --key-dot-on: #ffffff;
-  --key-dot-off: #ffffff;
-  --key-name: #ffffff;
-  --key-fill: 0;
-  --key-block: 1;
-  --key-radius: 0px;
+  --key-dot-off: #111111;
+  --key-name: #111111;
+  --key-fill: 1;
+  --key-glow: 0;
+  --key-radius: 2px;
 }

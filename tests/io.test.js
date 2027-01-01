@@ -61,15 +61,22 @@ function memoryStorage() {
 test('progress and settings survive a reload', () => {
   const storage = memoryStorage();
   const data = defaults();
-  data.skin = 'cyberpunk';
+  data.skin = 'classic';
   data.tempo = 100;
   completeLevel(data, 1);
   save(data, () => storage);
   const restored = load(() => storage);
   assert.equal(restored.unlocked, 2);
   assert.deepEqual(restored.completed, [1]);
-  assert.equal(restored.skin, 'cyberpunk');
+  assert.equal(restored.skin, 'classic');
   assert.equal(restored.tempo, 100);
+});
+
+test('old skin ids are migrated to the current names', () => {
+  assert.equal(sanitize({ skin: 'old-school' }).skin, 'dirty');
+  assert.equal(sanitize({ skin: 'industrial-techno' }).skin, 'techno');
+  assert.equal(sanitize({ skin: 'cyberpunk' }).skin, 'dirty');
+  assert.equal(sanitize({ skin: 'classic' }).skin, 'classic');
 });
 
 test('corrupt or unavailable storage falls back to the defaults', () => {
