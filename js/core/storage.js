@@ -3,7 +3,7 @@ import { DEFAULT_DIFFICULTY, DIFFICULTIES, TEMPO } from '../config.js';
 const KEY = 'battlechord.save.v1';
 export const BUSES = ['master', 'instrument', 'metronome', 'sfx'];
 const MOTION = ['auto', 'full', 'reduced'];
-const LEVEL_COUNT = 10;
+const LEVEL_COUNT = 40;
 // Renamed or removed skins keep their old saved ids working.
 const SKIN_MIGRATIONS = {
   'old-school': 'dirty',

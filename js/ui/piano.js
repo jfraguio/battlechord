@@ -1,8 +1,8 @@
 import { NOTE_LETTERS, NOTE_NAMES, pitchClass, pitchClasses } from '../core/theory.js';
 
-// C4–E5 fits the suggested position of all six chords, so the guide never shifts.
+// C4–F♯5 fits the root-position voicings of all 12 roots, so the guide never shifts.
 const LOW = 60;
-const HIGH = 76;
+const HIGH = 78;
 const WHITE_PITCHES = [0, 2, 4, 5, 7, 9, 11];
 const WHITE_WIDTH = 40;
 const HEIGHT = 84;

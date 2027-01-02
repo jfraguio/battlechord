@@ -71,7 +71,8 @@ export function createGameView() {
     fx,
 
     reset(level, session) {
-      byId('hud-level').textContent = level.id;
+      byId('hud-level-label').textContent = `Stage ${level.stage}`;
+      byId('hud-level').textContent = level.phase;
       reserve.setAttribute('aria-valuemax', session.maxReserve);
       progress.setAttribute('aria-valuemax', session.duration);
       for (const key of Object.keys(shown)) delete shown[key];
@@ -101,7 +102,7 @@ export function createGameView() {
         return;
       }
 
-      const sequence = element('ol', 'sequence');
+      const sequence = element('ol', `sequence sequence-${step.length}`);
       sequence.setAttribute('aria-label', 'Secuencia');
       step.forEach((id, i) => {
         const state = i < stepIndex ? 'done' : i === stepIndex ? 'current' : 'pending';
