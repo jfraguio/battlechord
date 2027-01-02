@@ -296,13 +296,6 @@ legend + * {
   text-transform: uppercase;
 }
 
-.stage-summary {
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.35;
-}
-
 .levels {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

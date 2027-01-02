@@ -58,7 +58,6 @@ export function renderHome(save, onLevel) {
 
   const stage = STAGES[activeStage];
   byId('stage-title').textContent = `Stage ${stage.id} · ${stage.name}`;
-  byId('stage-summary').textContent = `${stage.summary} ${stage.description}`;
 
   const stageLevels = LEVELS.filter((level) => level.stage === stage.id);
   byId('level-list').replaceChildren(...stageLevels.map((level) => {
