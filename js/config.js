@@ -1,7 +1,7 @@
 // Starting values for playtesting; tune them here.
 export const RULES = {
   phaseDuration: 30,
-  initialReserve: 15,
+  initialReserve: 20,
   maxReserve: 30,
   hitReward: 1,
   pulseBonus: 1,
@@ -15,7 +15,7 @@ export const RULES = {
 // Difficulty changes the starting reserve and the reserve cap.
 export const DIFFICULTIES = {
   easy: { label: 'Fácil', initialReserve: 30, maxReserve: 36 },
-  normal: { label: 'Normal', initialReserve: 15, maxReserve: 30 },
+  normal: { label: 'Normal', initialReserve: 20, maxReserve: 30 },
   hard: { label: 'Difícil', initialReserve: 10, maxReserve: 26 },
   extreme: { label: 'Extremo', initialReserve: 5, maxReserve: 20 },
 };

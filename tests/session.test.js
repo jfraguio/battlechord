@@ -13,11 +13,11 @@ const level = { chords: ['C', 'F'] };
 
 test('time runs out and the phase is lost', () => {
   const session = createSession(level, fixed(['C'], ['F']));
-  assert.equal(session.reserve, 15);
-  assert.deepEqual(session.advance(9), []);
+  assert.equal(session.reserve, 20);
+  assert.deepEqual(session.advance(14), []);
   assert.deepEqual(session.advance(1), ['critical']);
   assert.deepEqual(session.advance(30), ['lost']);
-  assert.equal(session.elapsed, 15);
+  assert.equal(session.elapsed, 20);
   assert.equal(session.hit(), null);
 });
 
@@ -143,5 +143,5 @@ test('the critical warning re-arms only above 6 seconds', () => {
 });
 
 test('phase 1 starts with the normal reserve', () => {
-  assert.equal(createSession(getLevel(1), fixed(['C'])).reserve, 15);
+  assert.equal(createSession(getLevel(1), fixed(['C'])).reserve, 20);
 });

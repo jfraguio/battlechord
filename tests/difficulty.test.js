@@ -23,7 +23,7 @@ test('normal difficulty keeps the default rules', () => {
 test('difficulty changes the starting reserve and every chord still gives one second', () => {
   const expected = {
     easy: { initial: 30, max: 36 },
-    normal: { initial: 15, max: 30 },
+    normal: { initial: 20, max: 30 },
     hard: { initial: 10, max: 26 },
     extreme: { initial: 5, max: 20 },
   };
@@ -40,7 +40,7 @@ test('difficulty changes the starting reserve and every chord still gives one se
 
 test('phase 1 starts with the reserve of the chosen difficulty', () => {
   assert.equal(createSession(getLevel(1), fixed(['C']), rulesFor('easy')).reserve, 30);
-  assert.equal(createSession(getLevel(1), fixed(['C']), rulesFor('normal')).reserve, 15);
+  assert.equal(createSession(getLevel(1), fixed(['C']), rulesFor('normal')).reserve, 20);
   assert.equal(createSession(getLevel(1), fixed(['C']), rulesFor('hard')).reserve, 10);
   assert.equal(createSession(getLevel(1), fixed(['C']), rulesFor('extreme')).reserve, 5);
 });
