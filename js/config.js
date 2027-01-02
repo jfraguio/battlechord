@@ -1,27 +1,23 @@
 // Starting values for playtesting; tune them here.
 export const RULES = {
   phaseDuration: 30,
-  initialReserve: 20,
+  initialReserve: 15,
   maxReserve: 30,
-  hitRewards: [
-    { upTo: 5, seconds: 3 },
-    { upTo: 15, seconds: 2 },
-    { upTo: Infinity, seconds: 1 },
-  ],
+  hitReward: 1,
   pulseBonus: 1,
-  comboBonus: 1,
+  comboBonus: 2,
   chainWindow: 2,
   newChordMinReserve: 10,
   criticalAt: 5,
   criticalRearmAbove: 6,
 };
 
-// Difficulty changes the starting reserve, the reserve cap and the time earned per chord.
+// Difficulty changes the starting reserve and the reserve cap.
 export const DIFFICULTIES = {
-  easy: { label: 'Fácil', initialReserve: 26, maxReserve: 36, rewardScale: 1.5 },
-  normal: { label: 'Normal', initialReserve: 20, maxReserve: 30, rewardScale: 1 },
-  hard: { label: 'Difícil', initialReserve: 15, maxReserve: 26, rewardScale: 0.75 },
-  extreme: { label: 'Extremo', initialReserve: 10, maxReserve: 20, rewardScale: 0.5 },
+  easy: { label: 'Fácil', initialReserve: 30, maxReserve: 36 },
+  normal: { label: 'Normal', initialReserve: 15, maxReserve: 30 },
+  hard: { label: 'Difícil', initialReserve: 10, maxReserve: 26 },
+  extreme: { label: 'Extremo', initialReserve: 5, maxReserve: 20 },
 };
 
 export const DEFAULT_DIFFICULTY = 'normal';
@@ -32,11 +28,6 @@ export function rulesFor(difficulty = DEFAULT_DIFFICULTY) {
     ...RULES,
     initialReserve: profile.initialReserve,
     maxReserve: profile.maxReserve,
-    startOffset: profile.initialReserve - RULES.initialReserve,
-    hitRewards: RULES.hitRewards.map(({ upTo, seconds }) => ({
-      upTo,
-      seconds: Math.round(seconds * profile.rewardScale * 100) / 100,
-    })),
   };
 }
 

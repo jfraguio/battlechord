@@ -6,12 +6,9 @@ export function createSession(level, sequencer, rules = RULES) {
   const duration = level.duration ?? rules.phaseDuration;
   const maxReserve = rules.maxReserve;
   const pendingNew = new Set(level.newChords ?? []);
-  const hitsPerChord = new Map();
   const stats = { hits: 0, pulseHits: 0, combos: 0, timeGained: 0 };
 
-  const startOffset = rules.startOffset ?? rules.initialReserve - RULES.initialReserve;
-  const baseReserve = level.initialReserve ?? RULES.initialReserve;
-  let reserve = Math.min(baseReserve + startOffset, maxReserve);
+  let reserve = Math.min(level.initialReserve ?? rules.initialReserve, maxReserve);
   let elapsed = 0;
   let step = sequencer.next();
   let upcoming = sequencer.next();
@@ -24,7 +21,6 @@ export function createSession(level, sequencer, rules = RULES) {
   const chainWindow = rules.chainWindow ?? 2;
 
   const currentChord = () => CHORDS[step[stepIndex]];
-  const rewardForCount = (count) => rules.hitRewards.find((tier) => count <= tier.upTo).seconds;
 
   // The chain bar only runs for progressions, and starts when their first chord is played.
   function resetChain(sequence) {
@@ -33,8 +29,9 @@ export function createSession(level, sequencer, rules = RULES) {
     chainActive = false;
   }
 
-  function presentChord() {
-    if (pendingNew.delete(step[stepIndex])) {
+  function presentChord(initial = false) {
+    const id = step[stepIndex];
+    if (pendingNew.delete(id) && !initial) {
       reserve = Math.max(reserve, rules.newChordMinReserve);
     }
   }
@@ -48,7 +45,7 @@ export function createSession(level, sequencer, rules = RULES) {
     return [];
   }
 
-  presentChord();
+  presentChord(true);
   resetChain(step);
 
   return {
@@ -92,12 +89,10 @@ export function createSession(level, sequencer, rules = RULES) {
     hit({ onPulse = false } = {}) {
       if (outcome) return null;
       const chord = currentChord();
-      const count = (hitsPerChord.get(chord.id) ?? 0) + 1;
-      hitsPerChord.set(chord.id, count);
 
-      const comboCompleted = step.length > 1 && stepIndex === step.length - 1;
+      const comboCompleted = step.length > 1 && stepIndex === step.length - 1 && chainRemaining > 1e-9;
       const rewards = {
-        chord: rewardForCount(count),
+        chord: rules.hitReward,
         pulse: onPulse ? rules.pulseBonus : 0,
         combo: comboCompleted ? rules.comboBonus : 0,
       };

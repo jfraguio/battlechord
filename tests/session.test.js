@@ -13,11 +13,11 @@ const level = { chords: ['C', 'F'] };
 
 test('time runs out and the phase is lost', () => {
   const session = createSession(level, fixed(['C'], ['F']));
-  assert.equal(session.reserve, 20);
-  assert.deepEqual(session.advance(14), []);
+  assert.equal(session.reserve, 15);
+  assert.deepEqual(session.advance(9), []);
   assert.deepEqual(session.advance(1), ['critical']);
   assert.deepEqual(session.advance(30), ['lost']);
-  assert.equal(session.elapsed, 20);
+  assert.equal(session.elapsed, 15);
   assert.equal(session.hit(), null);
 });
 
@@ -47,6 +47,7 @@ test('progressions show a two-second chain bar that starts with the first chord'
   session.advance(0.5);
   const combo = session.hit();
   assert.equal(combo.comboCompleted, true);
+  assert.equal(combo.rewards.combo, 2);
   assert.equal(session.chainDuration, 2);
   assert.equal(session.chainRemaining, 2);
   assert.equal(session.chainActive, false);
@@ -65,31 +66,49 @@ test('single-chord steps have no chain bar and an active chain can run out', () 
   assert.equal(pair.chainRemaining, 0);
 });
 
-test('the reward per chord drops after 5 and 15 hits', () => {
+test('a pair or trio only gives the combo bonus before the chain bar runs out', () => {
+  const expired = createSession(level, fixed(['C', 'F'], ['C', 'F']));
+  expired.hit();
+  expired.advance(2);
+  const late = expired.hit();
+  assert.equal(late.comboCompleted, false);
+  assert.equal(late.rewards.combo, 0);
+  assert.equal(expired.stats.combos, 0);
+
+  const trio = createSession(level, fixed(['C', 'F', 'G'], ['C', 'F', 'G']));
+  assert.equal(trio.hit().comboCompleted, false);
+  trio.advance(0.8);
+  assert.equal(trio.hit().comboCompleted, false);
+  trio.advance(0.8);
+  const completed = trio.hit();
+  assert.equal(completed.comboCompleted, true);
+  assert.equal(completed.rewards.combo, 2);
+  assert.equal(trio.stats.combos, 1);
+});
+
+test('every correct chord always gives one extra second', () => {
   const session = createSession({ ...level, duration: 100 }, fixed(['C']));
   const rewards = [];
   for (let i = 0; i < 17; i++) {
-    session.advance(3);
+    session.advance(1);
     rewards.push(session.hit().rewards.chord);
   }
-  assert.deepEqual(rewards, [...Array(5).fill(3), ...Array(10).fill(2), 1, 1]);
+  assert.deepEqual(rewards, Array(17).fill(1));
 });
 
 test('bonuses never exceed the maximum reserve and report the real gain', () => {
   const session = createSession(level, fixed(['C'], ['F']));
-  session.hit();
-  session.hit();
-  session.hit();
-  assert.equal(session.reserve, 29);
+  for (let i = 0; i < 15; i++) session.hit();
+  assert.equal(session.reserve, 30);
   const result = session.hit({ onPulse: true });
   assert.equal(session.reserve, 30);
-  assert.equal(result.gained, 1);
+  assert.equal(result.gained, 0);
+  assert.equal(result.rewards.chord, 1);
   assert.equal(result.rewards.pulse, 1);
 });
 
 test('a progression is played in order and gives one combo, even with the pulse bonus', () => {
   const session = createSession(level, fixed(['C', 'F', 'G'], ['Am', 'F', 'C']));
-  session.advance(14);
   assert.equal(session.chord.id, 'C');
   assert.equal(session.hit().comboCompleted, false);
   assert.equal(session.chord.id, 'F');
@@ -97,8 +116,8 @@ test('a progression is played in order and gives one combo, even with the pulse 
   const before = session.reserve;
   const result = session.hit({ onPulse: true });
   assert.equal(result.comboCompleted, true);
-  assert.deepEqual(result.rewards, { chord: 3, pulse: 1, combo: 1 });
-  assert.equal(session.reserve, Math.min(30, before + 5));
+  assert.deepEqual(result.rewards, { chord: 1, pulse: 1, combo: 2 });
+  assert.equal(session.reserve, Math.min(30, before + 4));
   assert.equal(session.chord.id, 'Am');
   assert.equal(session.stats.combos, 1);
 });
@@ -117,10 +136,12 @@ test('the critical warning re-arms only above 6 seconds', () => {
   assert.deepEqual(session.advance(1), ['critical']);
   assert.deepEqual(session.advance(1), []);
   session.hit();
+  session.hit();
+  session.hit();
   assert.equal(session.reserve, 7);
   assert.deepEqual(session.advance(2), ['critical']);
 });
 
-test('phase 1 starts with a generous reserve', () => {
-  assert.equal(createSession(getLevel(1), fixed(['C'])).reserve, 30);
+test('phase 1 starts with the normal reserve', () => {
+  assert.equal(createSession(getLevel(1), fixed(['C'])).reserve, 15);
 });
