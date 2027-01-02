@@ -273,6 +273,77 @@ legend + * {
   outline: 2px solid var(--accent);
 }
 
+.level-item {
+  position: relative;
+}
+
+.level-tooltip {
+  --tx: 0;
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 0;
+  z-index: 30;
+  width: max-content;
+  max-width: min(250px, 62vw);
+  padding: 8px 10px;
+  border: var(--border-width) solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--panel-shadow);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(var(--tx), 4px);
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+}
+
+.level-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 22px;
+  border: 6px solid transparent;
+  border-top-color: var(--accent);
+}
+
+.level-item:nth-child(5n + 3) .level-tooltip {
+  left: 50%;
+  --tx: -50%;
+}
+
+.level-item:nth-child(5n + 3) .level-tooltip::after {
+  left: 50%;
+  margin-left: -6px;
+}
+
+.level-item:nth-child(5n + 4) .level-tooltip,
+.level-item:nth-child(5n + 5) .level-tooltip {
+  right: 0;
+  left: auto;
+}
+
+.level-item:nth-child(5n + 4) .level-tooltip::after,
+.level-item:nth-child(5n + 5) .level-tooltip::after {
+  right: 22px;
+  left: auto;
+}
+
+.level-item:hover .level-tooltip,
+.level-item:focus-within .level-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--tx), 0);
+}
+
 .input-box {
   display: flex;
   flex-wrap: wrap;

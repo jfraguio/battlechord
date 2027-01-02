@@ -29,37 +29,44 @@ test('surviving for the whole duration wins', () => {
     outcome = session.advance(2);
   }
   assert.deepEqual(outcome, ['won']);
-  assert.equal(session.elapsed, 60);
+  assert.equal(session.elapsed, 30);
 });
 
-test('progressions show a chain timer built from chord rewards and the combo bonus', () => {
+test('progressions show a two-second chain bar that starts with the first chord', () => {
   const session = createSession(level, fixed(['C', 'F'], ['C', 'F']));
-  assert.equal(session.chainDuration, 7);
-  assert.equal(session.chainRemaining, 7);
-  session.advance(2);
-  assert.equal(session.chainRemaining, 5);
+  assert.equal(session.chainDuration, 2);
+  assert.equal(session.chainRemaining, 2);
+  assert.equal(session.chainActive, false);
+  session.advance(5);
+  assert.equal(session.chainRemaining, 2, 'the bar waits for the first chord');
   const first = session.hit();
   assert.equal(first.comboCompleted, false);
-  assert.equal(session.chainRemaining, 5);
-  session.advance(1);
+  assert.equal(session.chainActive, true);
+  session.advance(0.5);
+  assert.equal(session.chainRemaining, 1.5);
+  session.advance(0.5);
   const combo = session.hit();
   assert.equal(combo.comboCompleted, true);
-  assert.equal(session.chainDuration, 7);
-  assert.equal(session.chainRemaining, 7);
+  assert.equal(session.chainDuration, 2);
+  assert.equal(session.chainRemaining, 2);
+  assert.equal(session.chainActive, false);
 });
 
-test('single-chord steps and expired chains have no remaining chain time', () => {
+test('single-chord steps have no chain bar and an active chain can run out', () => {
   const single = createSession(level, fixed(['C']));
   assert.equal(single.chainDuration, 0);
   assert.equal(single.chainRemaining, 0);
 
   const pair = createSession(level, fixed(['C', 'F']));
-  pair.advance(10);
+  pair.hit();
+  pair.advance(1);
+  assert.equal(pair.chainRemaining, 1);
+  pair.advance(2);
   assert.equal(pair.chainRemaining, 0);
 });
 
 test('the reward per chord drops after 5 and 15 hits', () => {
-  const session = createSession(level, fixed(['C']));
+  const session = createSession({ ...level, duration: 100 }, fixed(['C']));
   const rewards = [];
   for (let i = 0; i < 17; i++) {
     session.advance(3);

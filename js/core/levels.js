@@ -26,6 +26,7 @@ export const LEVELS = [
   {
     id: 1,
     title: 'Primeros acordes',
+    tooltip: 'Primeros acordes (C, F).',
     goal: 'Entender el juego y las triadas mayores.',
     tip: 'Mantén pulsadas a la vez las teclas resaltadas; puedes ponerlas una a una. Cada acierto suma tiempo, y si coincide con el metrónomo suma algo más.',
     chords: ['C', 'F'],
@@ -35,6 +36,7 @@ export const LEVELS = [
   {
     id: 2,
     title: 'Tres mayores',
+    tooltip: 'Tres mayores (C, F, G). Cambiar entre tres acordes mayores; aparece G.',
     goal: 'Cambiar entre tres acordes mayores.',
     tip: 'Llega Sol mayor. Mueve la mano entera manteniendo la misma forma.',
     chords: ['C', 'F', 'G'],
@@ -43,6 +45,7 @@ export const LEVELS = [
   {
     id: 3,
     title: 'El primer menor',
+    tooltip: 'El primer menor (C, F, G, Am). Introducción al acorde menor con Am y su sonido melancólico.',
     goal: 'Introducir el acorde menor.',
     tip: 'La «m» significa menor: Am es La menor. Suena más melancólico que un acorde mayor.',
     chords: ['C', 'F', 'G', 'Am'],
@@ -51,6 +54,7 @@ export const LEVELS = [
   {
     id: 4,
     title: 'Mayores y menores',
+    tooltip: 'Mayores y menores (C, F, G, Am, Dm, Em). Alternar mayores y menores de Do mayor; aparecen Dm y Em.',
     goal: 'Alternar mayores y menores de do mayor.',
     tip: 'Dos menores más: Dm (Re menor) y Em (Mi menor). La tonalidad de do mayor reúne acordes mayores y menores.',
     chords: ALL,
@@ -59,6 +63,7 @@ export const LEVELS = [
   {
     id: 5,
     title: 'Soltura',
+    tooltip: 'Los seis acordes. Sin acordes nuevos: reforzar velocidad y cambios entre los seis.',
     goal: 'Reforzar y ganar soltura.',
     tip: 'Sin acordes nuevos: los seis mezclados.',
     chords: ALL,
@@ -66,6 +71,7 @@ export const LEVELS = [
   {
     id: 6,
     title: 'Parejas',
+    tooltip: 'Parejas (C–F, Am–F, C–G). Primeras progresiones de dos acordes.',
     goal: 'Completar secuencias de dos acordes.',
     tip: 'Toca los acordes en orden, uno detrás de otro. Completar la secuencia da un combo y tiempo extra.',
     progressions: LOOP_PAIRS,
@@ -74,6 +80,7 @@ export const LEVELS = [
   {
     id: 7,
     title: 'Transiciones',
+    tooltip: 'Transiciones (C–G, F–C, G–C, C–Am, Am–Dm, Dm–G, F–G, Em–Am, G–Em, Em–F, F–Dm, Am–F).',
     goal: 'Mejorar transiciones.',
     tip: 'Parejas variadas. Mira el segundo acorde antes de soltar el primero.',
     progressions: VARIED_PAIRS,
@@ -81,6 +88,7 @@ export const LEVELS = [
   {
     id: 8,
     title: 'Tríos',
+    tooltip: 'Tríos (C–F–G y Am–F–C). Tocar progresiones de tres acordes y encadenar combos más largos.',
     goal: 'Tocar progresiones de tres acordes.',
     tip: 'Progresiones de tres acordes encadenados: C–F–G, Am–F–C y más variaciones.',
     progressions: BASE_TRIOS,
@@ -89,6 +97,7 @@ export const LEVELS = [
   {
     id: 9,
     title: 'Fluidez',
+    tooltip: 'Fluidez. Tríos variados + alguna pareja de repaso.',
     goal: 'Ganar fluidez con progresiones conocidas.',
     tip: 'Tríos variados con alguna pareja de repaso.',
     progressions: [...VARIED_TRIOS, ...LOOP_PAIRS],
@@ -96,6 +105,7 @@ export const LEVELS = [
   {
     id: 10,
     title: 'Desafío final',
+    tooltip: 'Desafío final. Acordes sueltos, parejas y tríos.',
     goal: 'Superar un desafío final equilibrado.',
     tip: 'Acordes sueltos, parejas y tríos. Todo lo que has aprendido.',
     chords: ALL,

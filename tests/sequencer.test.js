@@ -20,6 +20,8 @@ test('there are ten phases using only known chords', () => {
   assert.equal(LEVELS.length, 10);
   for (const level of LEVELS) {
     for (const id of levelChords(level)) assert.ok(CHORDS[id], id);
+    assert.equal(typeof level.tooltip, 'string');
+    assert.ok(level.tooltip.length > 0);
   }
 });
 
