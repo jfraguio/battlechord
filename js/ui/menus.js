@@ -158,11 +158,8 @@ export function setupSettings({ save, onMix, onTempo, onDifficulty, onMotion, on
 
   const showDifficulty = (id) => {
     const rules = rulesFor(id);
-    const rewards = rules.hitRewards
-      .map((tier) => tier.seconds.toLocaleString('es-ES', { maximumFractionDigits: 2 }))
-      .join(' / ');
     byId('difficulty-hint').textContent =
-      `${DIFFICULTIES[id]?.label ?? ''}: empiezas con ${rules.initialReserve} s y cada acierto suma ${rewards} s según el tramo.`;
+      `${DIFFICULTIES[id]?.label ?? ''}: empiezas con ${rules.initialReserve} s; cada acierto suma ${rules.hitReward} s y cada pareja o trío encadenado suma ${rules.comboBonus} s.`;
   };
   for (const radio of document.querySelectorAll('input[name="difficulty"]')) {
     radio.checked = radio.value === save.difficulty;

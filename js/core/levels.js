@@ -31,7 +31,6 @@ export const LEVELS = [
     tip: 'Mantén pulsadas a la vez las teclas resaltadas; puedes ponerlas una a una. Cada acierto suma tiempo, y si coincide con el metrónomo suma algo más.',
     chords: ['C', 'F'],
     newChords: ['C', 'F'],
-    initialReserve: 30,
   },
   {
     id: 2,
