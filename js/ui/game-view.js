@@ -148,6 +148,7 @@ export function createGameView() {
         write('chainValue', session.chainRemaining.toFixed(2), () => {
           chainMeter.setAttribute('aria-valuemax', session.chainDuration.toFixed(1));
           chainMeter.setAttribute('aria-valuenow', session.chainRemaining.toFixed(1));
+          chainMeter.classList.toggle('waiting', session.chainActive === false);
         });
         write('chainNow', seconds(session.chainRemaining), (value) => {
           chainMeter.setAttribute('aria-valuetext', `${value} s para completar la progresión`);

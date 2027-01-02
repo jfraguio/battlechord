@@ -20,27 +20,17 @@ export function createSession(level, sequencer, rules = RULES) {
   let criticalArmed = true;
   let chainRemaining = 0;
   let chainDuration = 0;
+  let chainActive = false;
+  const chainWindow = rules.chainWindow ?? 2;
 
   const currentChord = () => CHORDS[step[stepIndex]];
   const rewardForCount = (count) => rules.hitRewards.find((tier) => count <= tier.upTo).seconds;
 
-  // Time budget for finishing a progression: the rewards of its chords plus the chain bonus.
-  function budgetFor(sequence) {
-    if (sequence.length <= 1) return 0;
-    const pending = new Map();
-    let total = rules.comboBonus;
-    for (const id of sequence) {
-      const extra = pending.get(id) ?? 0;
-      const count = (hitsPerChord.get(id) ?? 0) + extra + 1;
-      pending.set(id, extra + 1);
-      total += rewardForCount(count);
-    }
-    return total;
-  }
-
-  function resetChainBudget(sequence) {
-    chainDuration = budgetFor(sequence);
+  // The chain bar only runs for progressions, and starts when their first chord is played.
+  function resetChain(sequence) {
+    chainDuration = sequence.length > 1 ? chainWindow : 0;
     chainRemaining = chainDuration;
+    chainActive = false;
   }
 
   function presentChord() {
@@ -59,7 +49,7 @@ export function createSession(level, sequencer, rules = RULES) {
   }
 
   presentChord();
-  resetChainBudget(step);
+  resetChain(step);
 
   return {
     get reserve() { return reserve; },
@@ -68,6 +58,7 @@ export function createSession(level, sequencer, rules = RULES) {
     get maxReserve() { return maxReserve; },
     get chainRemaining() { return chainRemaining; },
     get chainDuration() { return chainDuration; },
+    get chainActive() { return chainActive; },
     get outcome() { return outcome; },
     get critical() { return reserve <= rules.criticalAt; },
     get step() { return step; },
@@ -82,7 +73,7 @@ export function createSession(level, sequencer, rules = RULES) {
       const used = Math.min(seconds, toWin, reserve);
       elapsed += used;
       reserve -= used;
-      chainRemaining = Math.max(0, chainRemaining - used);
+      if (chainActive) chainRemaining = Math.max(0, chainRemaining - used);
       elapsed = Math.round(elapsed * 1e6) / 1e6;
 
       if (elapsed >= duration - 1e-9) {
@@ -121,12 +112,16 @@ export function createSession(level, sequencer, rules = RULES) {
 
       const sequence = step;
       const sequenceIndex = stepIndex;
+      if (sequence.length > 1 && sequenceIndex === 0) {
+        chainActive = true;
+        chainRemaining = chainDuration;
+      }
       stepIndex += 1;
       if (stepIndex >= step.length) {
         step = upcoming;
         upcoming = sequencer.next();
         stepIndex = 0;
-        resetChainBudget(step);
+        resetChain(step);
       }
       presentChord();
 

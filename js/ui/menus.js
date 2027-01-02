@@ -29,16 +29,18 @@ export function renderHome(save, onLevel) {
     const locked = level.id > save.unlocked;
     const done = save.completed.includes(level.id);
     const state = locked ? 'bloqueada' : done ? 'superada' : 'disponible';
+    const tooltipId = `level-tooltip-${level.id}`;
     const button = element('button', {
       type: 'button',
       class: `btn${level.id === nextLevelToPlay(save) ? ' current' : ''}`,
       'aria-label': `Fase ${level.id}: ${level.title}, ${state}`,
-      title: level.title,
+      'aria-describedby': tooltipId,
     }, String(level.id));
     if (locked || done) button.append(element('small', { 'aria-hidden': 'true' }, locked ? '🔒' : '✓'));
     button.disabled = locked;
     button.addEventListener('click', () => onLevel(level.id));
-    return element('li', {}, button);
+    const tooltip = element('span', { class: 'level-tooltip', role: 'tooltip', id: tooltipId }, level.tooltip);
+    return element('li', { class: 'level-item' }, button, tooltip);
   }));
 }
 
