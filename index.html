@@ -30,7 +30,11 @@
         <h1 class="logo" id="home-title">Battle<span>Chord</span></h1>
         <button type="button" class="btn primary big" id="btn-continue">Jugar</button>
         <div class="panel block">
-          <h2 class="section-title">Fases</h2>
+          <h2 class="section-title">Stages</h2>
+          <div class="stage-tabs" id="stage-tabs" role="tablist" aria-label="Stages"></div>
+          <div class="stage-intro">
+            <p class="stage-title" id="stage-title"></p>
+          </div>
           <ol class="levels" id="level-list"></ol>
         </div>
         <div class="panel block input-box">
@@ -67,7 +71,7 @@
 
         <header class="hud">
           <div class="panel hud-level">
-            <span class="label">Fase</span>
+            <span class="label" id="hud-level-label">Stage 1</span>
             <span class="hud-number" id="hud-level">1</span>
           </div>
           <div class="panel hud-time" id="hud-time">

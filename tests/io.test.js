@@ -20,7 +20,7 @@ test('the computer keyboard covers two chromatic octaves from C4', () => {
   assert.equal(KEY_MAP.KeyZ, 60);
   assert.equal(KEY_MAP.KeyQ, 72);
   for (const chord of Object.values(CHORDS)) {
-    for (const note of chord.notes) assert.ok(note <= 83);
+    for (const note of chord.notes) assert.ok(note >= 60 && note <= 83);
   }
 });
 
@@ -94,7 +94,7 @@ test('unlocking all levels keeps progress and settings', () => {
   data.skin = 'techno';
   completeLevel(data, 1);
   unlockAll(data);
-  assert.equal(data.unlocked, 10);
+  assert.equal(data.unlocked, 40);
   assert.deepEqual(data.completed, [1]);
   assert.equal(data.skin, 'techno');
 });
@@ -111,7 +111,7 @@ test('corrupt or unavailable storage falls back to the defaults', () => {
   assert.deepEqual(load(broken), defaults());
   assert.equal(save(defaults(), broken), false);
   const data = sanitize({ unlocked: 99, tempo: 'x', volumes: { master: 4 }, motion: 'none', difficulty: 'impossible', completed: [2, 2, 'a'] });
-  assert.equal(data.unlocked, 10);
+  assert.equal(data.unlocked, 40);
   assert.equal(data.tempo, 80);
   assert.equal(data.volumes.master, 1);
   assert.equal(data.motion, 'auto');

@@ -290,12 +290,23 @@
 }
 
 .sequence .card {
+  flex: 1 1 0;
   width: calc(var(--u) * 100);
+  min-width: 0;
+  max-width: calc(var(--u) * 100);
   padding: calc(var(--u) * 6) 0 calc(var(--u) * 16);
 }
 
 .sequence .symbol {
   font-size: calc(var(--u) * 50);
+}
+
+.sequence-4 .symbol {
+  font-size: calc(var(--u) * 38);
+}
+
+.sequence-4 .card {
+  padding-bottom: calc(var(--u) * 15);
 }
 
 .sequence .pending {

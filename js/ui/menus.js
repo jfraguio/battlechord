@@ -1,5 +1,5 @@
 import { DIFFICULTIES, rulesFor } from '../config.js';
-import { LEVELS, levelChords } from '../core/levels.js';
+import { LEVELS, STAGES, getLevel, levelChords } from '../core/levels.js';
 import { BUSES } from '../core/storage.js';
 import { CHORDS, NOTE_NAMES, pitchClass } from '../core/theory.js';
 import { SKINS } from '../skins.js';
@@ -21,21 +21,56 @@ function element(tag, attributes = {}, ...children) {
 
 export const nextLevelToPlay = (save) => Math.min(save.unlocked, LEVELS.length);
 
-export function renderHome(save, onLevel) {
-  const started = save.completed.length > 0;
-  byId('btn-continue').textContent = started ? `Continuar · Fase ${nextLevelToPlay(save)}` : 'Jugar';
+let activeStage = 0;
+let knownNext = null;
 
-  byId('level-list').replaceChildren(...LEVELS.map((level) => {
+export function renderHome(save, onLevel) {
+  const nextId = nextLevelToPlay(save);
+  const nextLevel = getLevel(nextId);
+  if (knownNext === null || nextId !== knownNext) activeStage = nextLevel.stage - 1;
+  knownNext = nextId;
+
+  const started = save.completed.length > 0;
+  byId('btn-continue').textContent = started
+    ? `Continuar · Stage ${nextLevel.stage} · Fase ${nextLevel.phase}`
+    : 'Jugar';
+
+  byId('stage-tabs').replaceChildren(...STAGES.map((stage, index) => {
+    const stageLevels = LEVELS.filter((level) => level.stage === stage.id);
+    const doneCount = stageLevels.filter((level) => save.completed.includes(level.id)).length;
+    const button = element('button', {
+      type: 'button',
+      class: `btn stage-tab${index === activeStage ? ' active' : ''}`,
+      role: 'tab',
+      'aria-selected': String(index === activeStage),
+      'aria-label': `Stage ${stage.id}: ${stage.name}, ${doneCount} de ${stageLevels.length} fases superadas`,
+    },
+      element('strong', {}, `Stage ${stage.id}`),
+      element('span', {}, stage.name),
+      element('small', { class: 'stage-count' }, `${doneCount}/${stageLevels.length}`),
+    );
+    button.addEventListener('click', () => {
+      activeStage = index;
+      renderHome(save, onLevel);
+    });
+    return button;
+  }));
+
+  const stage = STAGES[activeStage];
+  byId('stage-title').textContent = `Stage ${stage.id} · ${stage.name}`;
+
+  const stageLevels = LEVELS.filter((level) => level.stage === stage.id);
+  byId('level-list').replaceChildren(...stageLevels.map((level) => {
     const locked = level.id > save.unlocked;
     const done = save.completed.includes(level.id);
     const state = locked ? 'bloqueada' : done ? 'superada' : 'disponible';
     const tooltipId = `level-tooltip-${level.id}`;
     const button = element('button', {
       type: 'button',
-      class: `btn${level.id === nextLevelToPlay(save) ? ' current' : ''}`,
-      'aria-label': `Fase ${level.id}: ${level.title}, ${state}`,
+      class: `btn${level.id === nextId ? ' current' : ''}`,
+      'aria-label': `Stage ${level.stage}, Fase ${level.phase}: ${level.title}, ${state}`,
       'aria-describedby': tooltipId,
-    }, String(level.id));
+    }, String(level.phase));
     if (locked || done) button.append(element('small', { 'aria-hidden': 'true' }, locked ? '🔒' : '✓'));
     button.disabled = locked;
     button.addEventListener('click', () => onLevel(level.id));
@@ -45,7 +80,7 @@ export function renderHome(save, onLevel) {
 }
 
 export function renderPrep(level) {
-  byId('prep-kicker').textContent = `Fase ${level.id}`;
+  byId('prep-kicker').textContent = `Stage ${level.stage} · ${level.stageName} · Fase ${level.phase}`;
   byId('prep-title').textContent = level.title;
   byId('prep-goal').textContent = level.goal;
   byId('prep-tip').textContent = level.tip;
@@ -67,8 +102,8 @@ export function renderResults({ won, level, session }) {
   const last = level.id === LEVELS.length;
   byId('results-title').textContent = won ? (last ? '¡Juego completado!' : '¡Fase superada!') : 'Tiempo agotado';
   byId('results-summary').textContent = won
-    ? `Fase ${level.id}: ${level.title}`
-    : `Fase ${level.id}: te faltaban ${seconds(Math.ceil(session.duration - session.elapsed))} s.`;
+    ? `Stage ${level.stage} · Fase ${level.phase}: ${level.title}`
+    : `Stage ${level.stage} · Fase ${level.phase}: te faltaban ${seconds(Math.ceil(session.duration - session.elapsed))} s.`;
 
   const entries = [
     ['Aciertos', stats.hits],
